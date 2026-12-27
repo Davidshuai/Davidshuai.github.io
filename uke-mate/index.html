@@ -6,17 +6,22 @@
 header,nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;justify-content:space-between}strong{font:bold 26px Georgia;letter-spacing:-1px}strong i{color:#cf642d}small{font-size:13px;color:#61766e}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #dddeda;background:#fff;border-radius:12px;padding:9px 14px;touch-action:manipulation}button:hover{border-color:#ce883c}.on,.go{background:#195e50;color:white;border-color:transparent}nav{gap:4px}nav button{background:none;border:none}h1{font-size:24px;margin:0}section{position:relative;background:radial-gradient(ellipse at center,#316959,#103933 90%);border-radius:24px;overflow:hidden;color:white;box-shadow:0 10px 24px #183a3012}canvas{display:block;width:100%;height:clamp(290px,32vw,404px);touch-action:none}.bar{padding:14px 18px;gap:6px}.bar button{background:#ffffff14;color:white;border:0;font-size:14px}.bar .on{background:#ffda92;color:#203f39}.end{margin-left:auto}#hint{font-size:13px;color:#d4e7da;text-align:center;padding:0 8px 12px}#steps{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:16px 0}#steps button{padding:8px 1px;font-size:18px;font-weight:650}#steps span{display:block;font-size:12px;font-weight:400;opacity:.82}
 article{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:white;border-radius:18px;padding:18px 24px;margin-top:14px}b{color:#ae501e}#board{display:grid;gap:4px;padding:6px 0;min-width:580px}#board button{padding:7px 0;font-size:13px}#board .target{background:#ffda92;color:#352510}details{margin-top:15px}summary{cursor:pointer;font-weight:bold}#controls{justify-content:center}#play{min-width:110px}.title{margin:8px 0 14px}p{margin:6px 0}#status{font-size:13px}#scroll{overflow:auto}#stage{position:relative}#tag{position:absolute;pointer-events:none;transform:translate(-50%,-50%);color:#102e26;background:#ffe0a1;padding:2px 8px;border-radius:14px;font-size:13px;white-space:nowrap}
 @media(max-width:700px){main{padding:0 12px 24px}header{gap:6px;padding:12px 0}nav{order:3;width:100%;justify-content:space-between}button,select{font-size:14px;padding:9px}nav button{padding:8px 6px}.bar{padding:10px;gap:5px}.bar button{padding:8px;font-size:13px}article{grid-template-columns:1fr;gap:8px;padding:14px}h1{font-size:20px}#steps{grid-template-columns:repeat(4,1fr);margin:10px 0;gap:5px}#steps button{padding:4px}#controls{gap:5px}#play{min-width:80px}canvas{height:245px}.title{margin:2px 0 10px}#hint{font-size:12px}}
+[hidden]{display:none!important}
+#library{padding:12px 14px;background:#e7eee6;border-radius:15px;margin-bottom:12px}
+#piece{font-weight:600}#advice{font-size:14px;margin:5px 0 0}#source{color:#556e66;font-size:12px}#steps.score{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+@media(max-width:700px){nav{display:grid;grid-template-columns:repeat(4,1fr)}#steps.score{grid-template-columns:repeat(4,1fr)}#info{font-size:13px}#library{padding:9px}#library .row{gap:5px}#piece{max-width:100%}}
 </style>
 <main>
 <header><strong>Uke<i>Mate</i></strong><nav id="nav"></nav><small>23″ 参考琴 · High-G</small></header>
 <div class="row title"><h1 id="title"></h1><small id="status" class="end"></small></div>
+<div id="library" hidden><div class="row"><select aria-label="曲目或和弦进行" id="piece"></select><div id="phrases" class="row"><select id="line" aria-label="选择乐句"></select><button id="only">单句循环</button></div><small id="info"></small></div><p id="advice"></p><a id="source" target="_blank" rel="noopener"></a></div>
 <section>
 <div class="bar"><button id="all">整琴</button><button id="near">指板</button><button id="pick">右手</button><button id="hand" class="end">隐藏手型</button><button id="reset">复位</button></div>
 <div id="stage"><canvas></canvas><div id="tag"></div></div>
 <div id="hint">拖动旋转 · 双指或滚轮缩放 · 点弦试听</div>
 </section>
 <div id="steps"></div>
-<div class="row" id="controls"><button id="prev">上一步</button><button id="play" class="go">▶ 示范</button><button id="next">下一步</button><select id="speed" aria-label="速度"><option>0.25×</option><option selected>0.5×</option><option>0.75×</option><option>1×</option></select><button id="loop">循环</button></div>
+<div class="row" id="controls"><button id="restart" hidden>回开头</button><button id="prev">上一步</button><button id="play" class="go">▶ 示范</button><button id="next">下一步</button><select id="speed" aria-label="速度"><option>0.25×</option><option selected>0.5×</option><option>0.75×</option><option>1×</option></select><button id="loop">循环</button></div>
 <article><div><b>左手 · 按弦</b><div id="left"></div></div><div><b>右手 · 发声</b><div id="right"></div></div></article>
 <details open><summary>指板对照 · 点按试听 <small id="listen"></small></summary><div id="scroll"><div id="board"></div></div></details>
 <div class="row"><button id="hear">逐弦检查</button><button id="done" class="end">练熟了 ✓</button></div>
@@ -31,12 +36,79 @@ article{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:white;bor
 const $=id=>document.getElementById(id),base=[67,60,64,69],names=['','食指','中指','无名指','小指'],pitch=n=>'C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')[n%12]+(Math.floor(n/12)-1),hz=n=>440*2**((n-69)/12)
 const single=(s,f,i,label)=>({s,f,i,label,notes:[[s,f,i]]})
 const scale=['Do','Re','Mi','Fa','Sol','La','Si','Do⁺'].map((l,k)=>single([1,1,2,2,2,3,3,3][k],[0,2,0,1,3,0,2,3][k],[0,2,0,1,3,0,2,3][k],l))
-const chords=['C 0003 0003','Am 2000 2000','F 2010 2010','G 0232 0132','G7 0212 0213','Dm 2210 2310','Em 0432 0321','D 2220 1230'].map(str=>{let [label,code,fingers]=str.split(' ');return {label,code,notes:[...code].map((f,s)=>[s,+f,+fingers[s]])}})
+const chords=['C 0003 0003','Am 2000 2000','F 2010 2010','G 0232 0132','G7 0212 0213','Dm 2210 2310','Em 0432 0321','D 2220 1230','A7 0100 0100','D7 2223 1234','C7 0001 0001','A 2100 2100'].map(str=>{let [label,code,fingers]=str.split(' ');return {label,code,notes:[...code].map((f,s)=>[s,+f,+fingers[s]])}})
 const lessons=[[scale[0],scale[1],scale[0],scale[1]],scale,chords,[0,1,2,3,2,1,3,0].map(s=>({...chords[0],s,label:'第'+(4-s)+'弦'})),[0,1,2,3].map(i=>chords[i]),[single(0,0,0,'G4')]]
+// C major teaching reductions from historical public-domain editions.
+// Each entry is a phrase. Suffix :n gives its duration in beats.
+const songs=[
+ ['小星星','先把每句最后一个音留足两拍。','莫扎特 K.265 主题 · Breitkopf & Härtel 1878','https://vmirror.imslp.org/files/imglnks/usimg/b/b3/IMSLP56885-PMLP55775-Mozart_Werke_Breitkopf_Serie_21_KV265.pdf',
+ ['1 1 5 5 6 6 5:2','4 4 3 3 2 2 1:2','5 5 4 4 3 3 2:2','5 5 4 4 3 3 2:2','1 1 5 5 6 6 5:2','4 4 3 3 2 2 1:2']],
+ ['两只老虎','第三句一拍弹两个短音。结尾的低 Sol 上移八度，方便用标准琴弹奏。','Frère Jacques · Weckerlin 1870，第 85 页','https://fr.wikisource.org/wiki/Chansons_et_rondes_enfantines/Fr%C3%A8re_Jacques',
+ ['1 2 3 1 1 2 3 1','3 4 5:2 3 4 5:2','5:.5 6:.5 5:.5 4:.5 3 1','5:.5 6:.5 5:.5 4:.5 3 1','1 5 1:2 1 5 1:2']],
+ ['欢乐颂 · 主题前段','第 2、4 句的长短音是一拍半接半拍。','贝多芬第九交响曲第四乐章 · Schott 1867','https://imslp.org/wiki/Symphony_No.9_%28Beethoven%2C_Ludwig_van%29',
+ ['3 3 4 5 5 4 3 2','1 1 2 3 3:1.5 2:.5 2:2','3 3 4 5 5 4 3 2','1 1 2 3 2:1.5 1:.5 1:2']],
+ ['月光下 · 开头','只用 Do、Re、Mi 三个音，注意四拍长音。','Au clair de la lune · Weckerlin 1870，第 32–33 页','https://fr.wikisource.org/wiki/Au_clair_de_la_lune_%28Weckerlin_1870%29',
+ ['1 1 1 2 3:2 2:2','1 3 2 2 1:4','1 1 1 2 3:2 2:2','1 3 2 2 1:4']]
+]
+const sets=[
+ ['入门四和弦','C Am F G','从 Am 换到 F 时，中指留在第 4 弦第 2 品，只加食指。'],
+ ['流行四和弦','C G Am F','从 G 换到 Am，先看准第 4 弦第 2 品，再放中指。'],
+ ['三和弦收尾','C F G7 C','F 转 G7 时，食指留在第 2 弦第 1 品。'],
+ ['卡农进行','C G Am Em F C F G','先分两组练，每组四个和弦，最后接回 C。'],
+ ['小调循环','Am F C G','从 Am 开始，第一拍稍重，后面三拍轻扫。'],
+ ['二五一','Dm G7 C C','Dm 换 G7 时保持食指，最后的 C 保持两个小节。'],
+ ['G 大调','G Em C D','换到 Em 前，先把食指移到第 1 弦第 2 品。'],
+ ['属七和弦链','A7 D7 G7 C','D7 先摆好 D 的三根手指，再用小指按第 1 弦第 3 品。']
+]
+let song=0,set=0,phraseOnly=false
+function build(){
+ lessons[6]=songs[song][4].flatMap((line,lineNo)=>line.split(' ').map(x=>{
+  let [num,len=1]=x.split(':');return {...scale[num-1],num,len:+len,lineNo}
+ }))
+ lessons[4]=sets[set][1].split(' ').flatMap((name,measure)=>Array.from({length:4},(_,beat)=>({...chords.find(c=>c.label===name),beat,measure,len:1})))
+}
+const library=()=>m===4||m===6
+function selectPiece(i){
+ stop();if(m===4)set=i;else song=i
+ k=0;build();change()
+}
+function bookUI(d,a){
+ $('library').hidden=!library()
+ $('phrases').hidden=m!==6
+ $('source').hidden=m!==6
+ $('restart').hidden=!library()
+ $('steps').classList.toggle('score',library())
+ if(!library())return
+ let melody=m===6,entry=melody?songs[song]:sets[set]
+ let picker=$('piece')
+ if(picker.dataset.mode!==String(m)){
+  picker.dataset.mode=m;picker.replaceChildren(...(melody?songs:sets).map(([name],i)=>new Option(name,i)))
+ }
+ picker.value=melody?song:set
+ $('advice').textContent=melody?entry[1]:entry[2]
+ if(melody){
+  $('source').href=entry[3];$('source').textContent=entry[2]
+  $('info').textContent='C 调简谱 · 第 '+(d.lineNo+1)+' / '+entry[4].length+' 句'
+  $('only').classList.toggle('on',phraseOnly)
+  $('line').replaceChildren(...entry[4].map((_,i)=>new Option('第 '+(i+1)+' 句',i)))
+  $('line').value=d.lineNo
+  let offset=a.findIndex(o=>o.lineNo===d.lineNo)
+  buttons('steps',a.filter(o=>o.lineNo===d.lineNo).map(o=>o.num+'<span>'+o.len+' 拍</span>'),i=>{stop();k=offset+i;change();sound()},k-offset)
+ }else{
+  let list=entry[1].split(' ')
+  $('info').textContent='每小节下扫 4 次 · 第 '+(d.beat+1)+' 拍 · 下一小节 '+(list[d.measure+1]||(loop?list[0]:'结束'))
+  buttons('steps',list.map((name,i)=>name+'<span>'+(i===d.measure?'●'.repeat(d.beat+1)+'○'.repeat(3-d.beat):'第 '+(i+1)+' 小节')+'</span>'),i=>{stop();k=i*4;change();sound()},d.measure)
+ }
+}
+$('piece').onchange=e=>selectPiece(+e.target.value)
+$('line').onchange=e=>{stop();k=lessons[6].findIndex(o=>o.lineNo===+e.target.value);change()}
+$('only').onclick=()=>{phraseOnly=!phraseOnly;render()}
+$('restart').onclick=()=>{stop();k=m===6&&phraseOnly?lessons[6].findIndex(o=>o.lineNo===cur().lineNo):0;change()}
 let saved={};try{saved=JSON.parse(localStorage.uke1||'{}')}catch{}
+song=saved.song||0;set=saved.set||0;build()
 if(saved.free)lessons[5][0]=saved.free
 let m=saved.m||0,k=saved.k||0,done=new Set(saved.done),view=innerWidth<700?1:0,show=true,playing=false,loop=false,phase=1,ac,token=0
-const cur=()=>lessons[m][k],key=()=>m+'-'+k
+const cur=()=>lessons[m][k],key=()=>library()?m+'-piece-'+(m===6?song:set):m+'-'+k
 function tone(s,f){
  ac??=new AudioContext();ac.resume();let n=base[s]+f,t=ac.currentTime,F=hz(n)
  $('listen').textContent=' · '+(4-s)+'弦 '+f+'品 '+pitch(n)+' · '+F.toFixed(1)+' Hz'
@@ -53,10 +125,11 @@ function buttons(id,items,fn,index){
 }
 function render(){
  let d=cur(),a=lessons[m];$('listen').textContent=''
- buttons('nav',['初次按弦','音阶','和弦','指弹','弹唱','自由练'],i=>{stop();m=i;k=0;change()},m)
- $('title').textContent=['从 Do 到 Re','C 大调音阶','八个入门和弦','C 和弦分解','和弦转换 · 每拍下扫','自由探索'][m]+' · '+d.label
- $('status').textContent=m===5?'点击琴弦选音':a.filter((_,i)=>done.has(m+'-'+i)).length+' / '+a.length+' 已练熟'
- buttons('steps',a.map(o=>o.label+'<span>'+(m===3?'C':o.code||pitch(base[o.s]+o.f))+'</span>'),i=>{stop();k=i;change();sound()},k)
+ buttons('nav',['初次按弦','音阶','和弦','指弹','弹唱','自由练','儿歌'],i=>{stop();m=i;k=0;change()},m)
+ $('title').textContent=['从 Do 到 Re','C 大调音阶','十二个常用和弦','C 和弦分解',sets[set][0],'自由探索',songs[song][0]][m]+' · '+d.label
+ $('status').textContent=library()?(done.has(key())?'已练熟 ✓':m===6?'第 '+(k+1)+' / '+a.length+' 音':'第 '+(d.measure+1)+' / '+a.length/4+' 小节'):m===5?'点击琴弦选音':a.filter((_,i)=>done.has(m+'-'+i)).length+' / '+a.length+' 已练熟'
+ bookUI(d,a)
+ if(!library())buttons('steps',a.map(o=>o.label+'<span>'+(m===3?'C':o.code||pitch(base[o.s]+o.f))+'</span>'),i=>{stop();k=i;change();sound()},k)
  let held=d.notes.filter(n=>n[1])
  $('left').textContent=held.length?held.map(([s,f,i])=>names[i]+'按第'+(4-s)+'弦第'+f+'品').join('，')+'。指尖靠近品丝，别压在线上。':'空弦，左手放松，别碰到琴弦。'
  $('right').textContent=d.s==null?'食指从第 4 弦向第 1 弦下扫。'+(m===4?'换和弦前轻抬指尖，先慢练，再试着边哼边扫。':'逐弦检查，听每根弦是否清晰。'):(m===3?['拇指','拇指','食指','中指'][d.s]:'拇指')+'轻拨第 '+(4-d.s)+' 弦。'+(m===3?'左手一直保持 C 和弦。':'听一听 '+pitch(base[d.s]+d.f)+' 的音高。')
@@ -66,12 +139,12 @@ function render(){
  $('board').style.gridTemplateColumns='repeat(13,1fr)'
  buttons('board',Array.from({length:52},(_,j)=>j%13?j%13:(1+Math.floor(j/13))+'弦 '+pitch(base[3-Math.floor(j/13)])[0]),j=>choose(3-Math.floor(j/13),j%13))
  for(let [s,f,i] of d.notes){let b=$('board').children[(3-s)*13+f];b.className='target';if(i)b.textContent=f+'品'+ ' ①②③④'[i]}
- try{localStorage.uke1=JSON.stringify({m,k,done:[...done],free:lessons[5][0]})}catch{}
+ try{localStorage.uke1=JSON.stringify({m,k,song,set,done:[...done],free:lessons[5][0]})}catch{}
 }
 function choose(s,f){stop();if(m===5){lessons[5][0]=single(s,f,f?1+(f-1)%4:0,pitch(base[s]+f));change()}tone(s,f)}
 function stop(){playing=false;phase=1;token++;$('play').textContent='▶ 示范'}
 function change(){render();pose()}
-function step(n){k=(k+n+lessons[m].length)%lessons[m].length;change()}
+function step(n){let a=lessons[m],next=(k+n+a.length)%a.length;if(m===6&&phraseOnly&&a[next].lineNo!==cur().lineNo){let line=cur().lineNo;next=n>0?a.findIndex(o=>o.lineNo===line):a.findLastIndex(o=>o.lineNo===line)}k=next;change()}
 $('prev').onclick=()=>{stop();step(-1);sound()}
 $('next').onclick=()=>{stop();step(1);sound()}
 $('done').onclick=()=>{done.has(key())?done.delete(key()):done.add(key());render()}
@@ -79,14 +152,21 @@ $('hear').onclick=()=>{stop();sound(true)}
 $('loop').onclick=()=>{loop=!loop;$('loop').classList.toggle('on',loop)}
 $('play').onclick=()=>{
  if(playing){playing=false;$('play').textContent='▶ 继续';return}
+ if($('play').textContent==='↻ 重播'){k=0;change()}
  ac??=new AudioContext();ac.resume();if(phase>=1){phase=0;previous=[]}playing=true;$('play').textContent='Ⅱ 暂停'
 }
 let previous=[],last=0,vib=[-999,-999,-999,-999],pose=()=>{},draw=()=>{}
 function frame(t){
  if(playing){
- let old=phase;phase+=Math.min(80,t-last)*parseFloat($('speed').value)/1500
- if(old<.55&&phase>=.55)sound()
- if(phase>=1){if(!loop&&k===lessons[m].length-1)stop();else{phase=0;step(1)}}
+ let old=phase,len=cur().len||1,attack=library()?.22/len:.55
+ phase+=Math.min(100,t-last)*parseFloat($('speed').value)/(library()?750*len:1500)
+ if(old<attack&&phase>=attack)sound()
+ if(phase>=1){
+  let next=k+1,a=lessons[m],over=phase-1
+  if(m===6&&phraseOnly&&a[next]?.lineNo!==cur().lineNo)next=a.findIndex(o=>o.lineNo===cur().lineNo)
+  if(!loop&&next===a.length){stop();if(library())$('play').textContent='↻ 重播'}
+  else{k=next%a.length;phase=Math.min(.04,over*len/(cur().len||1));change()}
+ }
  }
  last=t;draw(t);requestAnimationFrame(frame)
 }
@@ -258,15 +338,15 @@ canvas.onpointerup=e=>{
 pose()
 let dirty='',stamp=0
 draw=t=>{
- let d=cur(),sig=[m,k,view,zoom,ax,ay,W,H,show,phase].join()
+ let d=cur(),sig=[m,k,song,set,view,zoom,ax,ay,W,H,show,phase].join()
  if(sig===dirty&&t-Math.max(...vib)>600)return
  if(playing&&t-stamp<25)return
  stamp=t;dirty=sig
- let u=Math.min(1,phase/.44),swing=Math.max(0,1-Math.abs(phase-.57)*6)
+ let motion=library()?Math.min(1,phase*(d.len||1)*2.5):phase,u=Math.min(1,motion/.44),swing=Math.max(0,1-Math.abs(motion-.57)*6)
  lh(V(center,7.85,-.7),targets.map((p,i)=>{let v=(previous[i]||p).clone().lerp(p,u);if(i&&(!previous[i]||previous[i].distanceTo(p)>.1)){v.z+=Math.sin(Math.PI*u)*1.8;if(!previous[i])v.y+=2*(1-u)};return v}))
  let finger=m===3?[0,0,1,2][d.s]:d.code?1:0
  let tips=[V(25,-2,3),V(27,.72,2.7),V(28.6,1.15,3),V(30.14,.55,3.6),V(31.57,-.54,4)]
- tips[finger]=V(finger?27:25,d.s==null?(phase===1?-2.5:-2.8+5.6*Math.min(1,Math.max(0,(phase-.54)*7.5*parseFloat($('speed').value)))):Y(d.s,25)+swing*.54,.65+(1-swing)*.8)
+ tips[finger]=V(finger?27:25,d.s==null?(phase===1?-2.5:-2.8+5.6*Math.min(1,Math.max(0,(phase-(library()?.21:.54))*(library()?3.8:7.5)/parseFloat($('speed').value)))):Y(d.s,25)+swing*.54,.65+(1-swing)*.8)
  rh(V(29,-6.8,3.7),tips)
  strings.forEach((o,s)=>{
  let n=d.notes.find(a=>a[0]===s)
