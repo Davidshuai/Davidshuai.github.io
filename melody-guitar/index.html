@@ -30,9 +30,70 @@ article{box-shadow:0 6px 18px #8950830c;line-height:1.8}article b{display:block;
 @media(max-width:700px){#strings{gap:4px;padding:7px 2px}#strings button{padding:7px 3px;min-width:14.5%;font-size:12px}#stage:before,#stage:after{display:none}#steps.chord span{letter-spacing:0;font-size:11px}.title h1{font-size:18px}nav{grid-template-columns:repeat(4,1fr)}.bar button{padding:8px 7px}header strong{font-size:25px}header small{font-size:12px}}
 #steps.short{grid-template-columns:repeat(4,1fr)}
 @media(min-width:701px){#steps.chord{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+/* Fixed two-handed instrument */
+#openStudio{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;line-height:1.4}
+#openStudio svg{margin:0}
+html.performing,html.performing body{overflow:hidden;overscroll-behavior:none}
+#studio{position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:hidden;margin:0;padding:0;border:none;color:#452953;background:radial-gradient(ellipse at left top,#ffe3ec,transparent 56%),linear-gradient(135deg,#fff8ed,#efe7ff);overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#studio::backdrop{background:#fff5ee}
+#studio[open]{display:flex}
+#console{margin:auto;width:min(100%,1440px);height:min(100%,820px);display:flex;flex-direction:column;gap:clamp(8px,1.8vh,20px);padding:clamp(10px,2vw,28px);padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+#studio button,#studio select{font-size:15px;padding:9px 14px;min-height:42px}
+#studio button:focus-visible,#studio select:focus-visible{outline:3px solid #cf4882;outline-offset:1px}
+.liveHead,.liveFeet,#styleSwitch,.liveCheck{display:flex;align-items:center;gap:10px}
+.liveHead h2{font-size:23px;margin:0 8px;letter-spacing:.03em}
+#liveBack{padding-left:10px}
+.liveHead select{margin-left:auto;max-width:36%;background:#fff}
+#liveReset{color:#953460}
+#liveArea{min-height:0;flex:1;max-height:min(605px,max(365px,100vw));width:100%;position:relative;align-self:center;margin:auto;overflow:hidden;border-radius:24px;background:#412041;box-shadow:0 15px 32px #411c4625,0 2px 4px #411c4630;isolation:isolate}
+#liveArea canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+#liveLayer{position:absolute;inset:0}
+.liveFeet{justify-content:space-between;gap:14px}
+#styleSwitch{background:#ffffffbf;gap:0;border-radius:18px;padding:3px}
+#styleSwitch button{background:none;border:none;min-height:36px;padding:7px 14px;white-space:nowrap}
+#styleSwitch button[aria-pressed=true]{background:#a0326c;color:white;box-shadow:0 2px 6px #800b501f}
+#liveRange{min-width:105px}
+.liveCheck{flex:1;min-width:0;justify-content:center}
+#liveState{color:#90315c;white-space:nowrap;font-weight:bold;font-size:17px}
+#liveHint{font-size:14px;color:#634766}
+#liveHint em{font-style:normal;color:#993760;font-weight:bold}
+
+@media(max-width:730px){
+ #console{gap:10px}
+ #studio button,#studio select{padding:7px 9px;font-size:14px}
+ .liveHead,.liveFeet{gap:6px}
+ .liveHead h2{font-size:17px;margin:0}
+ .liveFeet{flex-wrap:wrap}
+ .liveCheck{order:-1;flex:1 0 100%;flex-direction:column;gap:3px;text-align:center;min-height:72px}
+ #styleSwitch button{padding:7px 12px}
+ #liveArea{border-radius:17px}
+}
+@media(max-width:480px){
+ #studio .liveHead h2{font-size:16px}
+ #studio .liveHead button,#studio .liveHead select{font-size:13px;padding:7px 8px}
+ #console{padding-inline:9px;justify-content:center;height:min(100%,670px)}
+ #liveArea{margin:0}
+ 
+ #liveHint{font-size:13px}
+}
+@media(max-width:360px){.liveHead h2{display:none}}
+@media(max-height:530px) and (orientation:landscape){
+ #console{gap:5px;padding-block:4px}
+ #studio button,#studio select{font-size:13px;min-height:32px;padding:4px 10px;border-radius:13px}
+ .liveHead h2{font-size:16px}
+ #styleSwitch{padding:2px}
+ #styleSwitch button{min-height:28px}
+ #liveArea{border-radius:14px}
+ .liveFeet{flex-wrap:nowrap;gap:8px}
+ .liveCheck{flex:1;order:0;flex-direction:row;min-height:0;gap:8px}
+ #liveHint{font-size:12px;line-height:1.3}
+ #liveState{font-size:14px}
+}
+@media(max-height:350px) and (orientation:landscape){#liveHint{display:none}}
 </style>
 <main>
-<header><strong><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path fill="#b83470" d="M4 13Q3 3 24 3t20 10q0 15-16 30-4 4-8 0Q4 28 4 13"/><path fill="#ffe4c3" d="M11 22l1-12 8 5h8l8-5 1 12c0 15-26 15-26 0"/><g fill="#57355c"><circle cx="18" cy="22" r="1.8"/><circle cx="30" cy="22" r="1.8"/></g><path d="M21 25q1 4 3 0 2 4 3 0" fill="none" stroke="#753452" stroke-width="1.5"/></svg>Melo<i>dy</i></strong><nav id="nav"></nav><small>星星吉他教室 · 六弦</small></header>
+<header><strong><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path fill="#b83470" d="M4 13Q3 3 24 3t20 10q0 15-16 30-4 4-8 0Q4 28 4 13"/><path fill="#ffe4c3" d="M11 22l1-12 8 5h8l8-5 1 12c0 15-26 15-26 0"/><g fill="#57355c"><circle cx="18" cy="22" r="1.8"/><circle cx="30" cy="22" r="1.8"/></g><path d="M21 25q1 4 3 0 2 4 3 0" fill="none" stroke="#753452" stroke-width="1.5"/></svg>Melo<i>dy</i></strong><nav id="nav"></nav><button id="openStudio" class="go"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8v4M6 4v12M10 1v18M14 6v8M18 8v4"/></svg>双手弹奏</button></header>
 <div class="row title"><h1 id="title"></h1><small id="status" class="end"></small></div>
 <div id="library" hidden><div class="row"><select aria-label="曲目或和弦进行" id="piece"></select><div id="phrases" class="row"><select id="line" aria-label="选择乐句"></select><button id="only">单句循环</button></div><small id="info"></small></div><p id="advice"></p><a id="source" target="_blank" rel="noopener"></a></div>
 <section>
@@ -46,13 +107,32 @@ article{box-shadow:0 6px 18px #8950830c;line-height:1.8}article b{display:block;
 <details open><summary>指板对照 · 点按试听 <small id="listen"></small></summary><div id="scroll"><div id="board"></div></div></details>
 <div class="row"><button id="hear">逐弦检查</button><button id="done" class="end">练熟了 ✓</button></div>
 <details><summary>第一次拿琴？从这里开始</summary>
-<p>右手琴的琴头朝左，琴身轻贴胸腹。低头看琴，离脸最近的是最粗的第 6 弦 E，最靠地面的是最细的第 1 弦 E。屏幕采用指板谱方向，上方是第 1 弦。按整琴查看全貌。</p>
+<p>右手琴的琴头朝左，琴身轻贴胸腹。低头看琴，离脸最近的是最粗的第 6 弦 E，最靠地面的是最细的第 1 弦 E。屏幕采用指板谱方向，上方是第 1 弦。按整琴查看全貌。</p><p>双手弹奏时按实际扫弦方向排列，最上面是第 6 弦。用左手两指按住第 5 弦和第 4 弦的第 2 品，右手在音孔区从上向下滑，试试你的第一个 Em 和弦。也可以先在和弦课选一个和弦，再进入双手弹奏查看按弦提示。</p>
 <p>用调音器从粗到细核对第 6 → 1 弦，依次是 E2、A2、D3、G3、B3、E4。找大人帮忙调音，手够不到低音弦时先练细弦。</p>
 <p>和弦下方从左到右是第 6 到第 1 弦。× 代表不弹，0 代表空弦，其他数字是品位。先慢慢逐根检查，再轻扫。这里用 Fmaj7 练习，省去初学时的大横按。</p>
 <p>从白色琴枕向琴身数品。左手拇指轻扶琴颈背面，指节弯曲，指尖靠近目标品丝的琴头一侧。打品时先调整位置，闷音时检查是否碰到邻弦。手痛就停下休息。</p>
 <p>右手拇指负责第 6、5、4 弦，食指、中指、无名指依次负责第 3、2、1 弦。</p><p>红 1 食指 · 黄 2 中指 · 蓝 3 无名指 · 紫 4 小指。手型为动作示意，准确落点以彩色标记和指板对照为准。进度保存在此浏览器。</p></details>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<dialog id="studio" aria-labelledby="liveTitle">
+<div id="console">
+ <div class="liveHead">
+  <button id="liveBack" autofocus>‹ 课堂</button>
+  <h2 id="liveTitle">双手弹奏</h2>
+  <select id="liveGuide" aria-label="和弦指法提示"><option value="">自由弹奏</option></select>
+  <button id="liveReset">清空</button>
+ </div>
+ <div id="liveArea">
+  <canvas id="liveWood" aria-hidden="true"></canvas>
+  <canvas id="liveLayer" aria-label="固定吉他。左侧按住品格，右侧在音孔上扫弦。第六弦在最上方。点左边的弦号切换静音。" role="application"></canvas>
+ </div>
+ <div class="liveFeet">
+  <div id="styleSwitch" aria-label="左手操作"><button id="liveHold">按住</button><button id="liveTap">点按保留</button></div>
+  <div class="liveCheck"><span id="liveState"></span><div id="liveHint"></div></div>
+  <select id="liveRange" aria-label="指板品位范围"></select>
+ </div>
+</div>
+</dialog>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),base=[40,45,50,55,59,64],names=['','食指','中指','无名指','小指'],pitch=n=>'C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')[n%12]+(Math.floor(n/12)-1),hz=n=>440*2**((n-69)/12)
 const single=(s,f,i,label)=>({s,f,i,label,notes:[[s,f,i]]})
@@ -200,7 +280,7 @@ function frame(t){
   else{k=next%a.length;phase=Math.min(.04,over*len/(cur().len||1));change()}
  }
  }
- last=t;draw(t);requestAnimationFrame(frame)
+ last=t;if(!$('studio').open)draw(t);requestAnimationFrame(frame)
 }
 render();requestAnimationFrame(frame)
 function init(){
@@ -403,5 +483,398 @@ draw=t=>{
  r.render(scene,cam)
 }
 }
-try{init()}catch(e){console.error(e);$('hint').textContent='3D 加载失败，请刷新或使用下方指板试听。'}
+
+// A fixed instrument has its own pointer map and voices, independent of the orbit camera.
+function installStudio(){
+ const room=$('studio'),surface=$('liveLayer'),wood=$('liveWood'),guide=$('liveGuide'),range=$('liveRange')
+ const paint=surface.getContext('2d'),bg=wood.getContext('2d')
+ const pointers=new Map(),held=Array(6).fill(0),pins=Array(6).fill(0),muted=Array(6).fill(false)
+ const struck=Array(6).fill(-Infinity),voices=Array(6).fill(null),samples=new Map()
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+ let l,output,first=1,goal=null,latch=false,raf=0,stroke='',flashUntil=0,loadError=false
+ for(let i=1;i<=9;i++)range.add(new Option(i+' – '+(i+3)+' 品',i))
+ for(const c of chords)guide.add(new Option('练习 '+c.label,c.label))
+ function audioOn(){
+  try{
+   ac??=new AudioContext({latencyHint:'interactive'})
+   if(ac.state!=='running')ac.resume().then(()=>{if(loadError){loadError=false;status()}}).catch(()=>{loadError=true;status()})
+   if(!output){
+    output=ac.createGain();output.gain.value=.43
+    const soft=ac.createDynamicsCompressor()
+    soft.threshold.value=-9;soft.knee.value=8;soft.ratio.value=5;soft.attack.value=.002;soft.release.value=.14
+    output.connect(soft).connect(ac.destination)
+   }
+   return true
+  }catch{loadError=true;status();return false}
+ }
+ // A short pick attack drives a damped, fractional-period string. Cache only played notes.
+ function sample(s,f){
+  const key=s*13+f
+  if(samples.has(key))return samples.get(key)
+  const rate=ac.sampleRate,period=rate/hz(base[s]+f),delay=Math.floor(period),mix=period-delay
+  const buf=ac.createBuffer(1,Math.ceil(rate*2.65),rate),data=buf.getChannelData(0)
+  const decay=Math.exp(-4.1*period/(rate*(2.65-.12*s))),pluck=.19+s*.012
+  for(let i=0;i<=delay+1;i++){
+   const a=i/period
+   for(let j=1;j<=Math.min(20,delay*.4);j++){
+    data[i]+=Math.sin(Math.PI*j*pluck)*Math.sin(2*Math.PI*j*a)*.65/(j**1.32)
+   }
+   data[i]+=(Math.random()-.5)*.095
+  }
+  let dc=0
+  for(let i=0;i<delay+2;i++)dc+=data[i]/(delay+2)
+  for(let i=0;i<delay+2;i++)data[i]-=dc
+  for(let i=delay+2;i<data.length;i++){
+   const p=i-delay
+   const a=data[p]*.64+.18*(data[p-1]+data[p+1])
+   const b=data[p-1]*.64+.18*(data[p-2]+data[p])
+   data[i]=decay*(a+(b-a)*mix)
+  }
+  if(samples.size>=36)samples.delete(samples.keys().next().value)
+  samples.set(key,buf)
+  return buf
+ }
+ function damp(s){
+  const voice=voices[s]
+  if(!voice)return
+  const t=ac.currentTime
+  voice.gain.gain.cancelScheduledValues(t)
+  voice.gain.gain.setTargetAtTime(0,t,.009)
+  voice.src.stop(t+.055)
+  voices[s]=null
+ }
+ function ring(s,when,volume){
+  if(muted[s]||!output)return
+  damp(s)
+  const src=ac.createBufferSource(),gain=ac.createGain()
+  src.buffer=sample(s,held[s])
+  const t=Math.max(when,ac.currentTime)
+  gain.gain.value=0;gain.gain.setValueAtTime(0,t)
+  gain.gain.linearRampToValueAtTime(volume,t+.002)
+  gain.gain.setTargetAtTime(0,t+2.28,.065)
+  src.connect(gain).connect(output)
+  voices[s]={src,gain}
+  src.onended=()=>{if(voices[s]?.src===src)voices[s]=null;src.disconnect();gain.disconnect()}
+  src.start(t);struck[s]=performance.now()+1000*(t-ac.currentTime)
+  refresh()
+ }
+ function status(){
+  const label=$('liveState'),hint=$('liveHint')
+  if(loadError){label.textContent='声音未开启';hint.textContent='请检查浏览器的音频权限后重试。';return}
+  const code=held.map((f,s)=>muted[s]?'×':String(f)).join('')
+  const match=chords.find(c=>c.code===code)
+  const count=held.filter((f,s)=>f&&!muted[s]).length
+  const correct=goal?.code===code
+  label.textContent=correct?'✓ '+goal.label+' 按对了':match?match.label:muted.every(Boolean)?'全部静音':count?count+' 根按弦':'空弦'
+  let msg=''
+  if(goal){
+   const wrong=goal.notes.filter(([s,f])=>muted[s]||held[s]!==f)
+   msg=correct?'从第 '+(6-goal.notes[0][0])+' 弦向下扫，再向上扫。':wrong.length?'跟着指号按 · '+goal.notes.filter(([,f])=>f).map(([s,f])=>(6-s)+'弦'+f+'品').join('、'):'点弦号，将标 × 的弦静音。'
+  }else if(!count&&!muted.some(Boolean)){
+   msg=(latch?'点选':'按住')+'左侧品格，右手在音孔上下扫。点弦号可静音。'+(l.w<480?'横屏更好弹。':'')
+  }else msg=held.map((f,s)=>muted[s]?'×':pitch(base[s]+f)).join('  ·  ')
+  hint.textContent=msg
+ }
+ function sync(){
+  const next=pins.slice()
+  for(const p of pointers.values())if(p.kind==='press'&&p.s>=0)next[p.s]=Math.max(next[p.s],p.f)
+  for(let s=0;s<6;s++){
+   if(held[s]!==next[s]){damp(s);struck[s]=-Infinity;held[s]=next[s]}
+  }
+  status();refresh()
+ }
+ function releaseAll(clear=false){
+  const ids=Array.from(pointers.keys());pointers.clear()
+  for(let id of ids)if(surface.hasPointerCapture(id))surface.releasePointerCapture(id)
+  if(clear)pins.fill(0)
+  for(let s=0;s<6;s++){damp(s);struck[s]=-Infinity}
+  flashUntil=0;sync()
+ }
+ function setStyle(sticky){
+  latch=sticky;releaseAll(true)
+  $('liveHold').setAttribute('aria-pressed',String(!latch))
+  $('liveTap').setAttribute('aria-pressed',String(latch))
+ }
+ function setGoal(name){
+  goal=chords.find(c=>c.label===name)||null
+  if(goal)range.value='1'
+  guide.value=goal?.label||''
+  first=+range.value
+  muted.fill(false)
+  if(goal)muted.forEach((_,s)=>muted[s]=goal.code[s]==='×')
+  releaseAll(true);if(l)background()
+ }
+ $('liveTap').onclick=()=>setStyle(true)
+ $('liveHold').onclick=()=>setStyle(false)
+ $('liveReset').onclick=()=>setGoal(guide.value)
+ range.onchange=()=>setGoal('')
+ guide.onchange=()=>setGoal(guide.value)
+ // Six evenly spaced lanes keep the hit areas stable in landscape and portrait.
+ function size(){
+  if(!room.open)return
+  let w=surface.clientWidth,h=surface.clientHeight
+  if(!w||!h)return
+  if(l&&l.w===w&&l.h===h)return
+  const ratio=Math.min(2,devicePixelRatio),head=clamp(h*.094,22,39),gap=(h-head-8)/6
+  const left=clamp(.069*w,42,72),split=Math.round(.655*w),cell=(split-left)/4
+  const y=s=>head+gap*(s+.5),x=f=>left+(f-first+.5)*cell
+  l={w,h,head,gap,left,split,cell,x,y}
+  for(const c of [wood,surface]){
+   c.width=Math.round(w*ratio);c.height=Math.round(h*ratio)
+   c.getContext('2d').setTransform(ratio,0,0,ratio,0,0)
+  }
+  releaseAll();background()
+ }
+ function circle(c,x,y,r,color){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()
+ }
+ function word(c,str,x,y,size,color,weight=650){
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=color
+  c.font=weight+' '+size+'px system-ui,"Microsoft Yahei",sans-serif'
+  c.fillText(str,x,y)
+ }
+ function fade(c,x,y,u,v,...colors){
+  const gradient=c.createLinearGradient(x,y,u,v)
+  colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color))
+  return gradient
+ }
+ function star(c,x,y,r,fill){
+  c.fillStyle=fill;c.beginPath()
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4,radius=i%2?r*.31:r
+   c.lineTo(x+Math.cos(a)*radius,y+Math.sin(a)*radius)
+  }
+  c.closePath();c.fill()
+ }
+ function background(){
+  const {w,h,head,gap,left,split,cell,x}=l,c=bg
+  const cy=head+gap*3,r=Math.min((w-split)*.405,gap*2.59),cx=split+(w-split)*.495
+  c.fillStyle=fade(c,0,0,0,h,'#502e35','#351f2b','#432636','#2c1928')
+  c.fillRect(0,0,w,h)
+  c.fillStyle=fade(c,split,0,w,h,'#ab513e','#e79d65','#ffcc91','#dc8351')
+  c.fillRect(split-1,0,w-split+1,h)
+  let seed=3
+  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+  for(let j=0;j<h*1.55;j++){
+   const yy=rnd()*h
+   c.beginPath();c.moveTo(left,yy)
+   c.bezierCurveTo(w*.36,yy+5*Math.sin(yy*.075),w*.55,yy-5,w,yy+rnd()*3)
+   c.lineWidth=.3+rnd();c.strokeStyle=j%3?'#18091812':'#ffdaa414';c.stroke()
+  }
+  // Inlaid soundhole, bridge and ivory fret markers.
+  const rings=['#6e3739','#ffdfa1','#8a4440','#ffce89','#663238','#472329','#361723']
+  rings.forEach((color,i)=>circle(c,cx,cy,r*[1,.984,.966,.91,.895,.85,.827][i],color))
+  for(let j=0;j<76;j++){
+   const a=j*Math.PI/38
+   circle(c,cx+Math.cos(a)*r*.938,cy+Math.sin(a)*r*.938,r*.012,'#ffdf9a')
+  }
+  const hole=c.createRadialGradient(cx,cy+.38*r,0,cx,cy,r*.87)
+  hole.addColorStop(0,'#422433');hole.addColorStop(1,'#1d0f1a')
+  circle(c,cx,cy,r*.82,hole)
+  const bridge=w-(w-split)*.061
+  c.fillStyle=fade(c,bridge,0,w,0,'#562737','#321520')
+  c.fillRect(bridge,head*.62,w-bridge,h-head*.62)
+  c.fillStyle='#ffdfba';c.fillRect(bridge+2,head,3,h-head)
+  c.fillStyle='#0003';c.fillRect(split,head,5,h)
+  for(let j=0;j<4;j++){
+   const f=first+j
+   for(let q of f===12?[-1,1]:[0]){
+    if([3,5,7,9,12].includes(f))star(c,x(f),cy+q*gap,Math.min(10,cell*.14,gap*.21),'#efcea7b3')
+   }
+  }
+  for(let j=0;j<=4;j++){
+   const z=left+cell*j,width=j===0&&first===1?7:clamp(w/240,3,7)
+   c.fillStyle=fade(c,z-width/2,0,z+width/2,0,...(j===0&&first===1?['#e8c298','#fff4d7','#d9aa85']:['#725458','#f6dcc1','#a47f72','#674644']))
+   c.fillRect(z-width/2,head,width,h-head)
+  }
+  c.fillStyle='#301c33';c.fillRect(0,0,left-3,h)
+  c.fillStyle='#351e3a';c.fillRect(0,0,split,head)
+  c.fillStyle='#803e3c';c.fillRect(split,0,w-split,head)
+  const size=clamp(head*.49,11,16)
+  word(c,'弦',left*.48,head*.51,size,'#efbaca')
+  for(let j=first;j<first+4;j++)word(c,j+' 品',x(j),head*.51,size,'#fff1dc')
+  word(c,'↕  扫弦',cx,head*.51,size,'#fff4d9')
+ }
+
+ function refresh(){if(!raf&&room.open)raf=requestAnimationFrame(paintLive)}
+ function paintLive(now){
+  raf=0;if(!room.open||!l)return
+  const c=paint,{w,h,left,split,cell,x,y,gap,head}=l
+  c.clearRect(0,0,w,h)
+  const radius=Math.min(24,cell*.36,gap*.35)
+  let moving=false
+  for(let s=0;s<6;s++){
+   const yy=y(s),age=now-struck[s],f=held[s],active=!muted[s]&&age<680
+   const lineWidth=clamp(gap*.07,2.8,4.2)*(1-.115*s),start=f?x(f):left,end=w-(w-split)*.061
+   const color=muted[s]?'#be93a5':active?'#ffdb75':f?'#ffb4cf':'#ffe8cf'
+   if(active){
+    moving=true
+    c.fillStyle='rgba(255,206,115,'+(.19*Math.exp(-Math.max(0,age)/250))+')'
+    c.fillRect(start,yy-.5*gap,end-start,gap)
+   }
+   const bend=active?Math.sin(age*.092)*Math.min(9,gap*.18)*Math.exp(-Math.max(age,0)/215):0
+   c.globalAlpha=muted[s]?.3:1
+   c.beginPath();c.moveTo(left-2,yy);c.lineTo(start,yy)
+   c.quadraticCurveTo((start+end)/2,yy+2*bend,end,yy)
+   c.lineWidth=lineWidth+1.8;c.strokeStyle='#1c1029ac';c.stroke()
+   c.lineWidth=lineWidth;c.strokeStyle=active?'#ffdf7b':s<3?'#dfaa77':'#ecdcd8';c.stroke()
+   c.lineWidth=.8;c.strokeStyle=active?'#fffde9':'#fff6da';c.stroke()
+   c.globalAlpha=1
+   circle(c,end+(w-end)*.66,yy,Math.min(4,(w-end)*.19),'#ffdcbd')
+   const goalNote=goal?.notes.find(n=>n[0]===s)
+   if(goalNote?.[1]&&(f!==goalNote[1]||muted[s])){
+    const px=x(goalNote[1])
+    circle(c,px,yy,radius,'#3b1b37')
+    c.strokeStyle='#ffd680';c.lineWidth=2;c.setLineDash([4,3]);c.stroke();c.setLineDash([])
+    word(c,goalNote[2],px,yy,radius,'#ffde95')
+   }
+   if(f){
+    let px=x(f),right=goalNote?.[1]===f&&!muted[s]
+    circle(c,px,yy,radius+2,'#fff5db')
+    circle(c,px,yy,radius,muted[s]?'#806776':right?'#ffcd74':'#cc3e7e')
+    word(c,right?'✓':pitch(base[s]+f),px,yy,right?radius:radius*.66,right?'#59333d':'#fff')
+   }
+   const labelX=left*.47
+   if(gap>35){
+    word(c,muted[s]?'×':(6-s)+' 弦',labelX,yy-8,muted[s]?18:12,muted[s]?'#ffafca':'#f8c4d5')
+    word(c,muted[s]?'静音':pitch(base[s]+f),labelX,yy+9,12,color)
+   }else word(c,muted[s]?'×':(6-s)+pitch(base[s]+f).slice(0,-1),labelX,yy,13,color)
+   if(active){
+    const amp=1-clamp(age/435,0,1)
+    c.globalAlpha=amp
+    circle(c,split+(w-split)*.50,yy+bend,Math.min(9,gap*.2),'#ffe6a6')
+    c.globalAlpha=1
+   }
+  }
+  for(const p of pointers.values()){
+   if(p.kind==='sweep'){
+    circle(c,p.x,p.y,19,'#ffd99855');circle(c,p.x,p.y,8,'#fff9de')
+   }else if(p.kind==='press'&&p.s>=0&&held[p.s]!==p.f){
+    circle(c,x(p.f),y(p.s),radius*.65,'#ffb3ca96')
+   }
+  }
+  if(now<flashUntil){
+   moving=true
+   c.fillStyle='#803e3c';c.fillRect(split,0,w-split,head)
+   word(c,stroke,split+(w-split)*.495,head*.51,clamp(head*.49,11,16),'#ffe5a0')
+  }
+  if(moving)refresh()
+ }
+ function point(e){
+  const b=surface.getBoundingClientRect()
+  return {x:e.clientX-b.left,y:e.clientY-b.top}
+ }
+ function lane(y){return Math.floor((y-l.head)/l.gap)}
+ function pressAt(p,x,y){
+  const row=lane(y)
+  if(x<l.left-3||x>l.split||row<0||row>5){p.s=-1;return}
+  const f=clamp(Math.floor((x-l.left)/l.cell),0,3)+first
+  // Allow small fingertip wobble without switching strings or frets.
+  if(p.s<0||Math.abs(y-l.y(p.s))>l.gap*.58)p.s=row
+  if(!p.f||Math.abs(x-l.x(p.f))>l.cell*.57)p.f=f
+ }
+ function sweep(p,x,y){
+  const a=p.y,prevX=p.x,dy=y-a
+  p.x=x;p.y=y;refresh()
+  if(!dy||!output)return
+  const dir=dy>0?1:-1
+  // Intersect the entire motion with the six strings, even if a fast stroke has just two samples.
+  for(let s=dir>0?0:5;s>=0&&s<6;s+=dir){
+   const yy=l.y(s),dist=(yy-a)*dir
+   if(dist<=0||dist>Math.abs(dy)+.12*l.gap)continue
+   if(prevX+(x-prevX)*Math.min(1,dist/Math.abs(dy))<l.split)continue
+   if(p.last!==s||p.armed){
+    const t=Math.max(ac.currentTime,p.after)
+    ring(s,t,clamp(.75+Math.abs(dy)/l.gap*.14,.78,1.11))
+    p.after=t+.009;p.last=s;p.armed=false
+    stroke=dir>0?'↓  下扫':'↑  上扫';flashUntil=performance.now()+420
+   }
+  }
+  if(p.last>=0&&(y-l.y(p.last))*dir>.4*l.gap)p.armed=true
+ }
+ function start(e){
+  if(!room.open||!l||e.button!==0||pointers.has(e.pointerId))return
+  e.preventDefault();audioOn()
+  const {x,y}=point(e),s=lane(y)
+  if(x<l.left){
+   if(s>=0&&s<6){muted[s]=!muted[s];damp(s);struck[s]=-Infinity;sync()}
+   return
+  }
+  const p={x,y,s:-1,f:0}
+  if(x<l.split){
+   pressAt(p,x,y)
+   if(p.s<0)return
+   if(latch){
+    pins[p.s]=pins[p.s]===p.f?0:p.f
+    sync();return
+   }
+   p.kind='press'
+  }else{
+   p.kind='sweep';p.after=0;p.last=-1;p.armed=false
+   if(s>=0&&s<6&&output){
+    ring(s,ac.currentTime,.9);p.last=s;p.after=ac.currentTime+.009
+   }
+  }
+  pointers.set(e.pointerId,p);surface.setPointerCapture(e.pointerId);sync()
+ }
+ function move(e){
+  const p=pointers.get(e.pointerId)
+  if(!p)return
+  const {x,y}=point(e)
+  if(p.kind==='press'){
+   const oldS=p.s,oldF=p.f
+   pressAt(p,x,y)
+   if(p.s!==oldS||p.f!==oldF)sync()
+  }else sweep(p,x,y)
+ }
+ function end(e){
+  const p=pointers.get(e.pointerId);if(!p)return
+  if(e.type==='pointerup'&&p.kind==='sweep')move(e)
+  pointers.delete(e.pointerId);sync()
+ }
+ surface.addEventListener('touchstart',audioOn,{passive:true})
+ surface.addEventListener('touchend',audioOn,{passive:true})
+ surface.addEventListener('pointerdown',start)
+ surface.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return
+  const list=e.getCoalescedEvents?.()
+  if(list?.length)for(const sample of list)move(sample)
+  else move(e)
+ })
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,end)
+ for(const type of ['contextmenu','selectstart','dragstart','gesturestart'])room.addEventListener(type,e=>e.preventDefault())
+ window.addEventListener('blur',()=>{if(room.open)releaseAll()})
+ document.addEventListener('visibilitychange',()=>{if(room.open&&document.hidden)releaseAll()})
+ window.addEventListener('resize',size)
+ if(window.ResizeObserver)new ResizeObserver(size).observe(surface)
+ function enter(fromLesson=false){
+  if(room.open)return
+  stop()
+  if(location.hash!=='#studio')history.pushState({melodyStudio:true},'','#studio')
+  document.documentElement.classList.add('performing')
+  room.showModal()
+  l=null;size()
+  range.value='1'
+  setStyle(navigator.maxTouchPoints===0)
+  setGoal(fromLesson?(chords.find(c=>c.code===cur().code)?.label||''):'')
+ }
+ function leave(){
+  if(!room.open)return
+  releaseAll(true);room.close()
+  document.documentElement.classList.remove('performing')
+  if(location.hash==='#studio'){
+   if(history.state?.melodyStudio)history.back()
+   else history.replaceState(null,'',location.pathname+location.search)
+  }
+ }
+ $('openStudio').onclick=()=>{audioOn();enter(true)}
+ $('liveBack').onclick=leave
+ room.addEventListener('cancel',e=>{e.preventDefault();leave()})
+ window.addEventListener('hashchange',()=>{if(location.hash==='#studio')enter();else leave()})
+ if(location.hash==='#studio')enter()
+}
+installStudio()
+
+window.addEventListener('DOMContentLoaded',()=>{try{init()}catch(e){console.error(e);$('hint').textContent='3D 加载失败，请刷新或使用下方指板试听。'}
+})
 </script></html>
