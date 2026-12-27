@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melody · 星星吉他教室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f5;color:#492e59;font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1160px;margin:auto;padding:0 24px 40px}
+header,nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;justify-content:space-between}strong{font:bold 26px Georgia;letter-spacing:-1px}strong i{color:#c13d73}small{font-size:13px;color:#79607c}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #f0dcea;background:#fff;border-radius:12px;padding:9px 14px;touch-action:manipulation}button:hover{border-color:#d65785}.on,.go{background:#a23267;color:white;border-color:transparent}nav{gap:4px}nav button{background:none;border:none}h1{font-size:24px;margin:0}section{position:relative;background:radial-gradient(ellipse at center,#9671b2,#503567 90%);border-radius:24px;overflow:hidden;color:white;box-shadow:0 10px 24px #66386529}canvas{display:block;width:100%;height:clamp(290px,32vw,404px);touch-action:none}.bar{padding:14px 18px;gap:6px}.bar button{background:#ffffff14;color:white;border:0;font-size:14px}.bar .on{background:#ffda92;color:#532f5d}.end{margin-left:auto}#hint{font-size:13px;color:#fff5ff;text-align:center;padding:0 8px 12px}#steps{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:16px 0}#steps button{padding:8px 1px;font-size:18px;font-weight:650}#steps span{display:block;font-size:12px;font-weight:400;opacity:.82}
+article{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:white;border-radius:18px;padding:18px 24px;margin-top:14px}b{color:#9e386a}#board{display:grid;gap:4px;padding:6px 0;min-width:580px}#board button{padding:7px 0;font-size:13px}#board .target{background:#ffda92;color:#352510}details{margin-top:15px}summary{cursor:pointer;font-weight:bold}#controls{justify-content:center}#play{min-width:110px}.title{margin:8px 0 14px}p{margin:6px 0}#status{font-size:13px}#scroll{overflow:auto}#stage{position:relative}#tag{position:absolute;pointer-events:none;transform:translate(-50%,-50%);color:#4c2957;background:#ffe0a1;padding:2px 8px;border-radius:14px;font-size:13px;white-space:nowrap}
+@media(max-width:700px){main{padding:0 12px 24px}header{gap:6px;padding:12px 0}nav{order:3;width:100%;justify-content:space-between}button,select{font-size:14px;padding:9px}nav button{padding:8px 6px}.bar{padding:10px;gap:5px}.bar button{padding:8px;font-size:13px}article{grid-template-columns:1fr;gap:8px;padding:14px}h1{font-size:20px}#steps{grid-template-columns:repeat(4,1fr);margin:10px 0;gap:5px}#steps button{padding:4px}#controls{gap:5px}#play{min-width:80px}canvas{height:245px}.title{margin:2px 0 10px}#hint{font-size:12px}}
+[hidden]{display:none!important}
+#library{padding:12px 14px;background:#f5e9fa;border-radius:15px;margin-bottom:12px}
+#piece{font-weight:600}#advice{font-size:14px;margin:5px 0 0}#source{color:#714e7a;font-size:12px}#steps.score{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+@media(max-width:700px){nav{display:grid;grid-template-columns:repeat(4,1fr)}#steps.score{grid-template-columns:repeat(4,1fr)}#info{font-size:13px}#library{padding:9px}#library .row{gap:5px}#piece{max-width:100%}}
+body{background:radial-gradient(ellipse at top left,#ffe3e9,transparent 50%),linear-gradient(125deg,#fffbf4 42%,#f5eeff);min-height:100vh}
+header strong{display:flex;align-items:center;letter-spacing:-1.6px;font-size:29px}
+header svg{margin-right:8px}nav{background:#ffffffb8;padding:5px;border-radius:22px;box-shadow:0 2px 15px #7243630b}
+button,select{border-radius:16px;font-weight:550}
+nav .on,.go{background:linear-gradient(120deg,#be406e,#943076);box-shadow:0 4px 12px #ac528633}
+.title h1{letter-spacing:.5px}.title small{border-radius:20px;background:#fff;padding:5px 10px;color:#873366}
+section{background:radial-gradient(ellipse at 35% 70%,#9971a5,transparent 64%),linear-gradient(140deg,#674986,#4f386f 65%,#785490);border-radius:28px}
+#stage:before,#stage:after{position:absolute;color:#ffdc99;font-size:22px;pointer-events:none;content:'✧';left:8%;top:10%;text-shadow:105px -10px #ffd5e6,245px 10px #ffdfab}
+#stage:after{left:auto;top:auto;right:10%;bottom:6%;text-shadow:-138px 7px #f8cfff}
+article{box-shadow:0 6px 18px #8950830c;line-height:1.8}article b{display:block;margin-bottom:4px}
+#strings{display:flex;gap:6px;justify-content:center;background:#fff5fc;padding:8px;flex-wrap:wrap}
+#strings button{font-size:13px;background:#fff;color:#592f62;padding:6px 10px}
+#strings button:disabled{background:#efe6f0;color:#826b83;cursor:default}
+#strings .accent{background:#ffdb98;color:#5b3159}
+#steps button{overflow-wrap:anywhere}#steps.chord button{font-size:16px}
+#steps.chord span{letter-spacing:1px}
+#board button{min-height:40px}#board{min-width:670px}
+@media(max-width:700px){#strings{gap:4px;padding:7px 2px}#strings button{padding:7px 3px;min-width:14.5%;font-size:12px}#stage:before,#stage:after{display:none}#steps.chord span{letter-spacing:0;font-size:11px}.title h1{font-size:18px}nav{grid-template-columns:repeat(4,1fr)}.bar button{padding:8px 7px}header strong{font-size:25px}header small{font-size:12px}}
+#steps.short{grid-template-columns:repeat(4,1fr)}
+@media(min-width:701px){#steps.chord{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path fill="#b83470" d="M4 13Q3 3 24 3t20 10q0 15-16 30-4 4-8 0Q4 28 4 13"/><path fill="#ffe4c3" d="M11 22l1-12 8 5h8l8-5 1 12c0 15-26 15-26 0"/><g fill="#57355c"><circle cx="18" cy="22" r="1.8"/><circle cx="30" cy="22" r="1.8"/></g><path d="M21 25q1 4 3 0 2 4 3 0" fill="none" stroke="#753452" stroke-width="1.5"/></svg>Melo<i>dy</i></strong><nav id="nav"></nav><small>星星吉他教室 · 六弦</small></header>
+<div class="row title"><h1 id="title"></h1><small id="status" class="end"></small></div>
+<div id="library" hidden><div class="row"><select aria-label="曲目或和弦进行" id="piece"></select><div id="phrases" class="row"><select id="line" aria-label="选择乐句"></select><button id="only">单句循环</button></div><small id="info"></small></div><p id="advice"></p><a id="source" target="_blank" rel="noopener"></a></div>
+<section>
+<div class="bar"><button id="all">整琴</button><button id="near">指板</button><button id="pick">右手</button><button id="hand" class="end">隐藏手型</button><button id="reset">复位</button></div>
+<div id="stage"><canvas></canvas><div id="tag"></div></div>
+<div id="hint">拖动旋转 · 双指或滚轮缩放 · 点弦试听</div>
+</section>
+<div id="strings"></div><div id="steps"></div>
+<div class="row" id="controls"><button id="restart" hidden>回开头</button><button id="prev">上一步</button><button id="play" class="go">▶ 示范</button><button id="next">下一步</button><select id="speed" aria-label="速度"><option>0.25×</option><option selected>0.5×</option><option>0.75×</option><option>1×</option></select><button id="loop">循环</button></div>
+<article><div><b>左手 · 按弦</b><div id="left"></div></div><div><b>右手 · 发声</b><div id="right"></div></div></article>
+<details open><summary>指板对照 · 点按试听 <small id="listen"></small></summary><div id="scroll"><div id="board"></div></div></details>
+<div class="row"><button id="hear">逐弦检查</button><button id="done" class="end">练熟了 ✓</button></div>
+<details><summary>第一次拿琴？从这里开始</summary>
+<p>右手琴的琴头朝左，琴身轻贴胸腹。低头看琴，离脸最近的是最粗的第 6 弦 E，最靠地面的是最细的第 1 弦 E。屏幕采用指板谱方向，上方是第 1 弦。按整琴查看全貌。</p>
+<p>用调音器从粗到细核对第 6 → 1 弦，依次是 E2、A2、D3、G3、B3、E4。找大人帮忙调音，手够不到低音弦时先练细弦。</p>
+<p>和弦下方从左到右是第 6 到第 1 弦。× 代表不弹，0 代表空弦，其他数字是品位。先慢慢逐根检查，再轻扫。这里用 Fmaj7 练习，省去初学时的大横按。</p>
+<p>从白色琴枕向琴身数品。左手拇指轻扶琴颈背面，指节弯曲，指尖靠近目标品丝的琴头一侧。打品时先调整位置，闷音时检查是否碰到邻弦。手痛就停下休息。</p>
+<p>右手拇指负责第 6、5、4 弦，食指、中指、无名指依次负责第 3、2、1 弦。</p><p>红 1 食指 · 黄 2 中指 · 蓝 3 无名指 · 紫 4 小指。手型为动作示意，准确落点以彩色标记和指板对照为准。进度保存在此浏览器。</p></details>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),base=[40,45,50,55,59,64],names=['','食指','中指','无名指','小指'],pitch=n=>'C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')[n%12]+(Math.floor(n/12)-1),hz=n=>440*2**((n-69)/12)
+const single=(s,f,i,label)=>({s,f,i,label,notes:[[s,f,i]]})
+const scale=['Do','Re','Mi','Fa','Sol','La','Si','Do⁺'].map((l,k)=>single([1,2,2,2,3,3,4,4][k],[3,0,2,3,0,2,0,1][k],[3,0,2,3,0,2,0,1][k],l))
+const chords=['C ×32010 032010','Am ×02210 002310','Fmaj7 ××3210 003210','G 320003 320004','G7 320001 320001','Dm ××0231 000231','Em 022000 023000','D ××0232 000132','A7 ×02020 002030','D7 ××0212 000213','C7 ×32310 032410','A ×02220 001230','E 022100 023100','Asus2 ×02200 002300','Dsus2 ××0230 000130','Cadd9 ×32033 032034'].map(str=>{let [label,code,fingers]=str.split(' ');return {label,code,notes:[...code].map((f,s)=>[s,+f,+fingers[s]]).filter(n=>Number.isFinite(n[1]))}})
+const mi=single(5,0,0,'Mi'),fa=single(5,1,1,'Fa')
+const lessons=[[mi,fa,mi,fa],scale,chords,[1,3,4,5,4,3,2,3].map(s=>({...chords[0],s,label:'第'+(6-s)+'弦'})),[],[single(0,0,0,'E2')]]
+// C major teaching reductions from historical public-domain editions.
+// Each entry is a phrase. Suffix :n gives its duration in beats.
+const songs=[
+ ['小星星','先把每句最后一个音留足两拍。','莫扎特 K.265 主题 · Breitkopf & Härtel 1878','https://vmirror.imslp.org/files/imglnks/usimg/b/b3/IMSLP56885-PMLP55775-Mozart_Werke_Breitkopf_Serie_21_KV265.pdf',
+ ['1 1 5 5 6 6 5:2','4 4 3 3 2 2 1:2','5 5 4 4 3 3 2:2','5 5 4 4 3 3 2:2','1 1 5 5 6 6 5:2','4 4 3 3 2 2 1:2']],
+ ['两只老虎','第三句一拍弹两个短音。最后一句的低 Sol 在第 6 弦第 3 品。','Frère Jacques · Weckerlin 1870，第 85 页','https://fr.wikisource.org/wiki/Chansons_et_rondes_enfantines/Fr%C3%A8re_Jacques',
+ ['1 2 3 1 1 2 3 1','3 4 5:2 3 4 5:2','5:.5 6:.5 5:.5 4:.5 3 1','5:.5 6:.5 5:.5 4:.5 3 1','1 L 1:2 1 L 1:2']],
+ ['欢乐颂 · 主题前段','第 2、4 句的长短音是一拍半接半拍。','贝多芬第九交响曲第四乐章 · Schott 1867','https://imslp.org/wiki/Symphony_No.9_%28Beethoven%2C_Ludwig_van%29',
+ ['3 3 4 5 5 4 3 2','1 1 2 3 3:1.5 2:.5 2:2','3 3 4 5 5 4 3 2','1 1 2 3 2:1.5 1:.5 1:2']],
+ ['月光下 · 开头','只用 Do、Re、Mi 三个音，注意四拍长音。','Au clair de la lune · Weckerlin 1870，第 32–33 页','https://fr.wikisource.org/wiki/Au_clair_de_la_lune_%28Weckerlin_1870%29',
+ ['1 1 1 2 3:2 2:2','1 3 2 2 1:4','1 1 1 2 3:2 2:2','1 3 2 2 1:4']]
+]
+const sets=[
+ ['两指起步','Em Asus2 Em Asus2','中指和无名指一起移一根弦，注意 Asus2 从第 5 弦开始扫。'],
+ ['流行四和弦','C G Am Fmaj7','Fmaj7 从第 4 弦开始扫，放松食指，让第 1 弦响起来。'],
+ ['三和弦收尾','G C D7 G','先只弹每个和弦的第一拍，换稳了再扫满四拍。'],
+ ['卡农练习','C G Am Em Fmaj7 C Fmaj7 G','先练前四小节，再练后四小节。这里用 Fmaj7 简化换指。'],
+ ['小调循环','Am Fmaj7 C G','食指可以从 Am 一直留到 C，都按第 2 弦第 1 品。'],
+ ['二五一','Dm G7 C C','最后的 C 保持两个小节，跟着哼一个长音。'],
+ ['G 大调','G Em C D','从 C 到 D 时右手移到第 4 弦再起扫。'],
+ ['属七和弦链','A7 D7 G7 C','先单独练 A7 到 D7，再慢慢接后面两个和弦。']
+]
+lessons[7]=base.map((n,s)=>single(s,0,0,'第 '+(6-s)+' 弦 '+pitch(n)))
+let song=0,set=0,phraseOnly=false
+function build(){
+ lessons[6]=songs[song][4].flatMap((line,lineNo)=>line.split(' ').map(x=>{
+  let [num,len=1]=x.split(':');return {...(num==='L'?single(0,3,3,'低 Sol'):scale[num-1]),num:num==='L'?'5̣':num,len:+len,lineNo}
+ }))
+ lessons[4]=sets[set][1].split(' ').flatMap((name,measure)=>Array.from({length:4},(_,beat)=>({...chords.find(c=>c.label===name),beat,measure,len:1})))
+}
+const library=()=>m===4||m===6
+function selectPiece(i){
+ stop();if(m===4)set=i;else song=i
+ k=0;build();change()
+}
+function bookUI(d,a){
+ $('library').hidden=!library()
+ $('phrases').hidden=m!==6
+ $('source').hidden=m!==6
+ $('restart').hidden=!library()
+ $('steps').classList.toggle('score',library())
+ if(!library())return
+ let melody=m===6,entry=melody?songs[song]:sets[set]
+ let picker=$('piece')
+ if(picker.dataset.mode!==String(m)){
+  picker.dataset.mode=m;picker.replaceChildren(...(melody?songs:sets).map(([name],i)=>new Option(name,i)))
+ }
+ picker.value=melody?song:set
+ $('advice').textContent=melody?entry[1]:entry[2]
+ if(melody){
+  $('source').href=entry[3];$('source').textContent=entry[2]
+  $('info').textContent='C 调简谱 · 第 '+(d.lineNo+1)+' / '+entry[4].length+' 句'
+  $('only').classList.toggle('on',phraseOnly)
+  $('line').replaceChildren(...entry[4].map((_,i)=>new Option('第 '+(i+1)+' 句',i)))
+  $('line').value=d.lineNo
+  let offset=a.findIndex(o=>o.lineNo===d.lineNo)
+  buttons('steps',a.filter(o=>o.lineNo===d.lineNo).map(o=>o.num+'<span>'+o.len+' 拍</span>'),i=>{stop();k=offset+i;change();sound()},k-offset)
+ }else{
+  let list=entry[1].split(' ')
+  $('info').textContent='每小节下扫 4 次 · 第 '+(d.beat+1)+' 拍 · 下一小节 '+(list[d.measure+1]||(loop?list[0]:'结束'))
+  buttons('steps',list.map((name,i)=>name+'<span>'+(i===d.measure?'●'.repeat(d.beat+1)+'○'.repeat(3-d.beat):'第 '+(i+1)+' 小节')+'</span>'),i=>{stop();k=i*4;change();sound()},d.measure)
+ }
+}
+$('piece').onchange=e=>selectPiece(+e.target.value)
+$('line').onchange=e=>{stop();k=lessons[6].findIndex(o=>o.lineNo===+e.target.value);change()}
+$('only').onclick=()=>{phraseOnly=!phraseOnly;render()}
+$('restart').onclick=()=>{stop();k=m===6&&phraseOnly?lessons[6].findIndex(o=>o.lineNo===cur().lineNo):0;change()}
+let saved={};try{saved=JSON.parse(localStorage.melodyGuitar1||'{}')}catch{}
+song=saved.song||0;set=saved.set||0;build()
+if(saved.free)lessons[5][0]=saved.free
+let m=saved.m||0,k=saved.k||0,done=new Set(saved.done),view=innerWidth<700?1:0,show=true,playing=false,loop=false,phase=1,ac,token=0
+const cur=()=>lessons[m][k],key=()=>library()?m+'-piece-'+(m===6?song:set):m+'-'+k
+function tone(s,f){
+ ac??=new AudioContext();ac.resume();let n=base[s]+f,t=ac.currentTime,F=hz(n)
+ $('listen').textContent=' · '+(6-s)+'弦 '+f+'品 '+pitch(n)+' · '+F.toFixed(1)+' Hz'
+ ;[.21,.09,.047,.02,.012,.006].forEach((amp,i)=>{
+ let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=F*(i+1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.005);g.gain.exponentialRampToValueAtTime(.00001,t+2/(1+i*.45));o.connect(g).connect(ac.destination);o.start();o.stop(t+2.1)})
+ vib[s]=performance.now()
+}
+function sound(check=false){
+ ac??=new AudioContext();ac.resume();let id=++token,d=cur()
+ d.notes.forEach(([s,f],j)=>{if(check||d.s==null||s===d.s)setTimeout(()=>{if(id===token)tone(s,f)},j*(check?560:d.s==null?53:0))})
+}
+function buttons(id,items,fn,index){
+ $(id).replaceChildren(...items.map((l,i)=>{let b=document.createElement('button');b.innerHTML=l;b.className=i===index?'on':'';b.onclick=()=>fn(i);return b}))
+}
+function render(){
+ let d=cur(),a=lessons[m];$('listen').textContent=''
+ buttons('nav',['第一课','音阶','和弦','指弹','弹唱','自由练','儿歌','认琴弦'],i=>{stop();m=i;k=0;change()},m)
+ $('title').textContent=['细弦上的 Mi 和 Fa','C 大调音阶','16 个常用和弦','C 和弦分解',sets[set][0],'自由探索',songs[song][0],'认识空弦'][m]+' · '+d.label
+ $('status').textContent=library()?(done.has(key())?'已练熟 ✓':m===6?'第 '+(k+1)+' / '+a.length+' 音':'第 '+(d.measure+1)+' / '+a.length/4+' 小节'):m===5?'点击琴弦选音':a.filter((_,i)=>done.has(m+'-'+i)).length+' / '+a.length+' 已练熟'
+ bookUI(d,a)
+ $('steps').classList.toggle('short',m===0)
+ $('steps').classList.toggle('chord',m===2)
+ buttons('strings',base.map((n,s)=>{
+  let note=d.notes.find(x=>x[0]===s)
+  return (6-s)+'弦 '+(!note&&d.code?'×':pitch(n+(note?.[1]||0)))
+ }),s=>{let n=d.notes.find(x=>x[0]===s);choose(s,n?.[1]||0)})
+ Array.from($('strings').children).forEach((b,s)=>{b.disabled=!!d.code&&!d.notes.some(x=>x[0]===s);if(d.s===s)b.classList.add('accent')})
+ if(!library())buttons('steps',a.map(o=>o.label+'<span>'+(m===3?'C':o.code||pitch(base[o.s]+o.f))+'</span>'),i=>{stop();k=i;change();sound()},k)
+ let held=d.notes.filter(n=>n[1])
+ $('left').textContent=held.length?held.map(([s,f,i])=>names[i]+'按第'+(6-s)+'弦第'+f+'品').join('，')+'。指尖靠近品丝，别压在线上。':'空弦，左手放松，别碰到琴弦。'
+ $('right').textContent=d.s==null?'从第 '+(6-d.notes[0][0])+' 弦扫到第 1 弦。'+(m===4?'换和弦前轻抬指尖，先慢练，再试着边哼边扫。':'逐弦检查，听每根弦是否清晰。'):(['拇指','拇指','拇指','食指','中指','无名指'][d.s])+'轻拨第 '+(6-d.s)+' 弦。'+(m===3?'左手一直保持 C 和弦。':'听一听 '+pitch(base[d.s]+d.f)+' 的音高。')
+ if(m===0)$('left').textContent=d.f?'弯起食指，用指尖按住最细的第 1 弦第 1 品，靠近金属品丝。':'找到最细的第 1 弦。左手先松开，让琴弦自在地振动。'
+ if(m===7)$('left').textContent='从最粗的第 6 弦数到最细的第 1 弦。现在找第 '+(6-d.s)+' 弦，不用按品。'
+ $('done').hidden=$('next').hidden=$('prev').hidden=m===5
+ $('done').textContent=done.has(key())?'已练熟 ✓':'练熟了 ✓'
+ $('hear').textContent=d.code?'逐弦检查':'再听一次'
+ $('board').style.gridTemplateColumns='repeat(13,1fr)'
+ buttons('board',Array.from({length:78},(_,j)=>j%13?j%13:(1+Math.floor(j/13))+'弦 '+pitch(base[5-Math.floor(j/13)])[0]),j=>choose(5-Math.floor(j/13),j%13))
+ for(let [s,f,i] of d.notes){let b=$('board').children[(5-s)*13+f];b.className='target';if(i)b.textContent=f+'品'+ ' ①②③④'[i]}
+ try{localStorage.melodyGuitar1=JSON.stringify({m,k,song,set,done:[...done],free:lessons[5][0]})}catch{}
+}
+function choose(s,f){stop();if(m===5){lessons[5][0]=single(s,f,f?1+(f-1)%4:0,pitch(base[s]+f));change()}tone(s,f)}
+function stop(){playing=false;phase=1;token++;$('play').textContent='▶ 示范'}
+function change(){render();pose()}
+function step(n){let a=lessons[m],next=(k+n+a.length)%a.length;if(m===6&&phraseOnly&&a[next].lineNo!==cur().lineNo){let line=cur().lineNo;next=n>0?a.findIndex(o=>o.lineNo===line):a.findLastIndex(o=>o.lineNo===line)}k=next;change()}
+$('prev').onclick=()=>{stop();step(-1);sound()}
+$('next').onclick=()=>{stop();step(1);sound()}
+$('done').onclick=()=>{done.has(key())?done.delete(key()):done.add(key());render()}
+$('hear').onclick=()=>{stop();sound(true)}
+$('loop').onclick=()=>{loop=!loop;$('loop').classList.toggle('on',loop)}
+$('play').onclick=()=>{
+ if(playing){playing=false;$('play').textContent='▶ 继续';return}
+ if($('play').textContent==='↻ 重播'){k=0;change()}
+ ac??=new AudioContext();ac.resume();if(phase>=1){phase=0;previous=[]}playing=true;$('play').textContent='Ⅱ 暂停'
+}
+let previous=[],last=0,vib=Array(6).fill(-999),pose=()=>{},draw=()=>{}
+function frame(t){
+ if(playing){
+ let old=phase,len=cur().len||1,attack=library()?.22/len:.55
+ phase+=Math.min(100,t-last)*parseFloat($('speed').value)/(library()?750*len:1500)
+ if(old<attack&&phase>=attack)sound()
+ if(phase>=1){
+  let next=k+1,a=lessons[m],over=phase-1
+  if(m===6&&phraseOnly&&a[next]?.lineNo!==cur().lineNo)next=a.findIndex(o=>o.lineNo===cur().lineNo)
+  if(!loop&&next===a.length){stop();if(library())$('play').textContent='↻ 重播'}
+  else{k=next%a.length;phase=Math.min(.04,over*len/(cur().len||1));change()}
+ }
+ }
+ last=t;draw(t);requestAnimationFrame(frame)
+}
+render();requestAnimationFrame(frame)
+function init(){
+const T=THREE,V=(...a)=>new T.Vector3(...a),canvas=document.querySelector('canvas'),r=new T.WebGLRenderer({canvas,alpha:true,antialias:true}),scene=new T.Scene(),cam=new T.OrthographicCamera(-32,32,15,-15,.1,180)
+r.setPixelRatio(Math.min(2,devicePixelRatio))
+scene.add(new T.HemisphereLight(0xfff7e5,0xc8d6d2,1.85))
+let light=new T.DirectionalLight(0xfff5e1,2.3);light.position.set(-15,34,45);scene.add(light)
+const mat=(color,opt)=>new T.MeshStandardMaterial({color,...opt}),cream=mat(0xffe6af),dark=mat(0x271818),metal=mat(0xddd5c8,{metalness:.35,roughness:.35}),wood=mat(0x8a3937),gold=mat(0xe9ac4e)
+function mesh(g,c,x=0,y=0,z=0){let o=new T.Mesh(g,c);scene.add(o);o.position.set(x,y,z);return o}
+const box=(x,y,z,a,b,c,color)=>mesh(new T.BoxGeometry(a,b,c),color,x,y,z)
+const sphere=new T.SphereGeometry(1,20,14)
+function oval(x,y,z,a,b,c,color){let o=mesh(sphere,color,x,y,z);o.scale.set(a,b,c);return o}
+function disk(x,y,z,rad,h,c){let o=mesh(new T.CylinderGeometry(rad,rad,h,64),c,x,y,z);o.rotation.x=Math.PI/2;return o}
+function grain(bg){
+ let el=document.createElement('canvas');el.width=el.height=512;let ctx=el.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,512,512)
+ for(let i=0;i<1900;i++){let y=Math.random()*512;ctx.strokeStyle=i%3?'#36120019':'#ffe19630';ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(140,y+Math.sin(y*.024)*14,280,y-8,512,y);ctx.stroke()}
+ let tex=new T.CanvasTexture(el);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(.034,.046);return mat(0xffffff,{map:tex})
+}
+let shape=new T.Shape();shape.moveTo(19,0)
+for(let [a,b,c,d,e,f] of [[19,8,25,9.8,29,7],[33,4.8,34,10.2,40,10.2],[46,10.2,49,6,49,0],[49,-6,46,-10.2,40,-10.2],[34,-10.2,33,-4.8,29,-7],[25,-9.8,19,-8,19,0]])shape.bezierCurveTo(a,b,c,d,e,f)
+function slab(sh,z,depth,c,bevel=.09){return mesh(new T.ExtrudeGeometry(sh,{depth,bevelSize:bevel,bevelThickness:bevel,bevelSegments:3}),c,0,0,z)}
+slab(shape,-6.8,5.65,wood);slab(shape,-1.1,.16,cream,.14);slab(shape,-.93,.17,grain('#de946b'))
+;[3.55,3.44,3.32,3.11,3.01,2.9].forEach((rad,i)=>disk(29,0,-.65+i*.023,rad,.035,[dark,cream,dark,gold,cream,mat(0x130c0c)][i]))
+box(38.5,0,-.52,2.2,9,.48,dark);box(38,0,-.17,.22,6,.39,cream)
+let guard=new T.Shape()
+guard.moveTo(25,3.12);guard.bezierCurveTo(28,4.22,31,4.08,33,1.65);guard.bezierCurveTo(36,1.8,36.2,7.25,32,6.7);guard.bezierCurveTo(29,6.25,25,5.2,25,3.12)
+slab(guard,-.65,.045,mat(0x702e38),.04)
+for(let [x,y,size] of [[32.8,5.35,.56],[33.85,4.37,.23],[31.7,4.9,.17]]){
+ let star=new T.Shape()
+ for(let i=0;i<9;i++){let angle=i*Math.PI/4,rad=i%2?size*.29:size;star[i?'lineTo':'moveTo'](x+Math.cos(angle)*rad,y+Math.sin(angle)*rad)}
+ slab(star,-.55,.03,cream,.015)
+}
+let fret=n=>38*(1-2**(-n/12)),pos=n=>n?fret(n)-.28:0,Y=(s,x)=>(s-2.5)*(.76+x*.008)
+box(10,0,-1.46,21,4.25,2,wood)
+let neck=new T.Shape();neck.moveTo(0,-2.27);neck.lineTo(24,-2.78);neck.lineTo(24,2.78);neck.lineTo(0,2.27);neck.closePath();slab(neck,-.65,.57,grain('#43253a'),.04)
+for(let n=0;n<=17;n++){
+ box(fret(n),0,.025,n?.075:.36,4.54+fret(n)*.0425,n?.115:.23,n?metal:cream)
+ if([3,5,7,9,12,15].includes(n))for(let y of n===12?[-.61,.61]:[0])disk((fret(n)+fret(n-1))/2,y,.008,.125,.022,cream)
+}
+box(-4.9,0,-.98,9.6,4.65,1.66,wood);box(-5,0,-.16,9.5,4.5,.15,dark)
+let strings=[]
+for(let s=0;s<6;s++){
+ let sign=s<3?-1:1,x=-1.8-Math.min(s,5-s)*3,y=sign*(1.91-Math.min(s,5-s)*.44)
+ box(x,sign*2.15,-.9,.26,2.15,.26,metal);oval(x,sign*3.22,-.9,.67,.39,.51,cream)
+ disk(x,y,.02,.49,.25,gold);disk(x,y,.19,.27,.39,metal)
+ let p=V(x,y,.29),q=V(0,Y(s,0),.19)
+ mesh(new T.TubeGeometry(new T.LineCurve3(p,q),1,.035,6),cream)
+ strings.push(mesh(new T.CylinderGeometry(1,1,2,8),mat(0xffedd3,{emissive:0x40332a})))
+ disk(39,Y(s,38),-.23,.12,.11,cream)
+}
+let colors=[0xf9db83,0xff635a,0xffbd27,0x4d9dff,0xc299ff],markers=colors.map(c=>disk(0,0,.36,.32,.12,new T.MeshBasicMaterial({color:c,depthTest:false})))
+markers.forEach(o=>{o.renderOrder=9;o.material.transparent=true})
+let badges=markers.map((o,i)=>{let b=document.createElement('span');b.style.cssText='pointer-events:none;position:absolute;transform:translate(-50%,-50%);font:bold 12px system-ui;color:#191911';b.textContent=i;$('stage').append(b);return b})
+function segment(o,a,b,w){o.position.lerpVectors(a,b,.5);o.scale.set(w,a.distanceTo(b)/2+w*.86,w);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())}
+function hand(right){
+ const dir=right?-1:1,group=new T.Group()
+ scene.add(group)
+ // Closed rings along the palm and each curved finger.
+ function surface(rows,material){
+  let geo=new T.BufferGeometry(),indices=[],N=24
+  let attr=new T.BufferAttribute(new Float32Array(rows*N*3),3)
+  for(let j=1;j<rows;j++)for(let i=0;i<N;i++){
+   let a=(j-1)*N+i,b=(j-1)*N+(i+1)%N
+   indices.push(a,b,a+N,b,b+N,a+N)
+  }
+  geo.setIndex(indices);geo.setAttribute('position',attr)
+  let obj=new T.Mesh(geo,material);obj.frustumCulled=false;group.add(obj)
+  return fn=>{
+   for(let j=0;j<rows;j++){
+    let [p,u,v]=fn(j)
+    for(let i=0;i<N;i++){
+     let a=i*Math.PI*2/N,q=p.clone().addScaledVector(u,Math.cos(a)).addScaledVector(v,Math.sin(a))
+     attr.setXYZ(j*N+i,q.x,q.y,q.z)
+    }
+   }
+   attr.needsUpdate=true;geo.computeVertexNormals()
+  }
+ }
+ const body=mat(0xe7aa8c,{roughness:.76}),cloth=mat(0xa67ac9),rim=mat(0xffdccf)
+ function band(arr,material){
+  surface(arr.length,material)(j=>{
+   let [y,w,h,x=0,z=0]=arr[j]
+   return [V(x,dir*y,z),V(w,0,0),V(0,0,-dir*h)]
+  })
+ }
+ band([[-2.98,.01,.01],[-2.84,2.2,.52],[-2.55,2.79,.82],[-1.94,2.94,1.01],[-1,3.06,1.16],[0,3.1,1.28,-.12],[1,2.89,1.34,-.21],[2,2.52,1.26,-.18],[3,2.13,1.16,-.1],[4.8,2.24,1.24]],body)
+ band([[3.1,.01,.01],[3.15,2.3,1.39],[3.32,2.52,1.55],[4.65,2.54,1.56],[4.81,2.46,1.48],[5.16,2.84,1.84],[12,3.35,2.1]],cloth)
+ for(let y of [3.52,3.78])band([[y,2.54,1.57],[y+.1,2.55,1.58]],rim)
+ let fingers=Array.from({length:5},()=>{
+  let tip=new T.Mesh(sphere,mat(0xfac6b4,{roughness:.42}));group.add(tip)
+  return [surface(22,body),tip]
+ })
+ let cache=''
+ return (center,tips)=>{
+  group.visible=show
+  if(!show)return
+  group.position.copy(center)
+  let key=tips.map(p=>p.toArray().join()).join('|')+center.x
+  if(key===cache)return
+  cache=key
+  fingers.forEach(([update,nail],i)=>{
+   let d=tips[i].clone().sub(center),w=[.84,.694,.71,.655,.56][i]
+   let a=V(i?(i-2.5)*1.38:-1.86,i?-dir*1.38:dir*.55,0)
+   let b=a.clone().lerp(d,.36),c=a.clone().lerp(d,.72)
+   if(i){
+    b.x=a.x*.73+d.x*.27;b.y-=dir*.52;b.z+=right?.45:1.14
+    c.x=d.x*.84+a.x*.16;if(!right&&i===1&&Math.abs(d.x-(tips[2].x-center.x))<.8){b.x-=.45;c.x-=.96;c.y+=.34}c.z+=right?.48:1.04
+   }else{b.x-=right?.78:.08;c.x-=right?.49:.1;b.z+=.35}
+   let path=new T.CatmullRomCurve3([a,b,c,d]),t=path.getTangent(1)
+   let side=V(1,0,0),up
+   update(j=>{
+    let u=Math.min(1,j/16),p=path.getPoint(u),axis=path.getTangent(u)
+    up=axis.clone().cross(side).normalize()
+    side=up.clone().cross(axis).normalize()
+    let rad=w*(1.09-.31*u+.035*Math.sin(4*Math.PI*u))
+    if(j>16){let angle=(j-16)*Math.PI/10;p.addScaledVector(t,rad*Math.sin(angle));rad*=Math.cos(angle)}
+    return [p,side.clone().multiplyScalar(rad),up.clone().multiplyScalar(rad*.94)]
+   })
+   let normal=up.clone().multiplyScalar(dir)
+   nail.position.copy(d).addScaledVector(t,-.22).addScaledVector(normal,w*.758)
+   nail.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(side,up,t))
+   nail.scale.set(w*.49,.088,w*.636)
+   nail.visible=!!i||right
+  })
+ }
+}
+let lh=hand(false),rh=hand(true),center=4,targets=[],focus,zoom=1,ax=0,ay=0,W,H
+function camera(){
+ W=canvas.clientWidth;H=canvas.clientHeight;r.setSize(W,H,false)
+ let width=[64,Math.max(12,6.65*W/H),Math.max(19,8*W/H)][view]/zoom,half=width*H/W/2
+ if(!view&&half<11/zoom){half=11/zoom;width=22*W/H/zoom}
+ cam.left=-width/2;cam.right=width/2;cam.top=half;cam.bottom=-half
+ let x=[19.5,Math.max(5,center),29][view]
+ cam.position.set(x+60*Math.sin(ay),60*Math.sin(ax),60*Math.cos(ay)*Math.cos(ax));cam.lookAt(x,0,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ ;['all','near','pick'].forEach((id,i)=>$(id).classList.toggle('on',i===view))
+}
+pose=()=>{
+ let d=cur(),held=d.notes.filter(n=>n[1]);previous=targets
+ center=held.length?held.reduce((v,[s,f,i])=>v+pos(f)-(i-2.5)*1.45,0)/held.length:4
+ targets=[V(center-.1,-1,-2.8),...[1,2,3,4].map(i=>V(center+(i-2.5)*1.48,2.98+Math.abs(i-2.15)*.36,2.65))]
+ markers.forEach(o=>o.visible=false)
+ for(let [s,f,i] of d.notes){
+ if(!i&&d.code)continue
+ let x=pos(f),y=Y(s,x)
+ markers[i].position.set(x,y,.32);markers[i].visible=true
+ if(i)targets[i]=V(x,y,.57)
+ }
+ focus=held[0]||d.notes[0];camera()
+}
+;['all','near','pick'].forEach((id,i)=>$(id).onclick=()=>{view=i;zoom=1;ax=ay=0;camera()})
+$('reset').onclick=()=>{ax=ay=0;zoom=1;camera()}
+$('hand').onclick=()=>{show=!show;$('hand').textContent=show?'隐藏手型':'显示手型'}
+window.addEventListener('resize',camera)
+let pointers=new Map(),moved=false,dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+function magnify(v){zoom=Math.max(.72,Math.min(2.9,zoom*v));camera()}
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);moved=pointers.size>1}
+canvas.onpointermove=e=>{
+ let p=pointers.get(e.pointerId);if(!p)return
+ let dx=e.x-p.x,dy=e.y-p.y
+ if(pointers.size===2){let a=dist();pointers.set(e.pointerId,e);magnify(a/Math.max(1,dist()));return}
+ if(!moved&&Math.hypot(dx,dy)<5)return
+ moved=true;pointers.set(e.pointerId,e);ax=Math.max(-1,Math.min(1,ax+dy*.009));ay=Math.max(-1,Math.min(1,ay-dx*.009));camera()
+}
+canvas.onpointercancel=e=>pointers.delete(e.pointerId)
+canvas.onpointerup=e=>{
+ pointers.delete(e.pointerId);if(moved)return
+ let ray=new T.Raycaster(),v=V()
+ ray.setFromCamera({x:e.offsetX/W*2-1,y:1-e.offsetY/H*2},cam);ray.ray.intersectPlane(new T.Plane(V(0,0,1),-.19),v)
+ let s=Math.round(v.y/(.76+v.x*.008)+2.5);if(s<0||s>5||v.x< -2||v.x>38)return
+ let f=0;while(f<12&&v.x>fret(f)+.14)f++
+ if(v.x>19.1&&cur().code&&!cur().notes.some(x=>x[0]===s))return
+ if(v.x>19.1)f=cur().notes.find(n=>n[0]===s)?.[1]||0
+ choose(s,f)
+}
+pose()
+let dirty='',stamp=0
+draw=t=>{
+ let d=cur(),sig=[m,k,song,set,view,zoom,ax,ay,W,H,show,phase].join()
+ if(sig===dirty&&t-Math.max(...vib)>600)return
+ if(playing&&t-stamp<25)return
+ stamp=t;dirty=sig
+ let motion=library()?Math.min(1,phase*(d.len||1)*2.5):phase,u=Math.min(1,motion/.44),swing=Math.max(0,1-Math.abs(motion-.57)*6)
+ lh(V(center,7.85,-.7),targets.map((p,i)=>{let v=(previous[i]||p).clone().lerp(p,u);if(i&&(!previous[i]||previous[i].distanceTo(p)>.1)){v.z+=Math.sin(Math.PI*u)*1.8;if(!previous[i])v.y+=2*(1-u)};return v}))
+ let finger=d.s==null?1:[0,0,0,1,2,3][d.s]
+ let startY=Y(d.notes[0][0],27)-.35
+ let tips=[V(25,-2,3),V(27,.38,2.7),V(28.6,1.35,3),V(30.14,1.07,3.6),V(31.57,-.16,4)]
+ tips[finger]=V([25,27,28.6,30.14][finger],d.s==null?(phase===1?startY:startY+(3-startY)*Math.min(1,Math.max(0,(phase-(library()?.21:.54))*(library()?3.8:7.5)/parseFloat($('speed').value)))):Y(d.s,[25,27,28.6,30.14][finger])+swing*.54,.65+(1-swing)*.8)
+ rh(V(29,-5.75,3.7),tips)
+ strings.forEach((o,s)=>{
+ let n=d.notes.find(a=>a[0]===s)
+ let dy=Math.sin((t-vib[s])*.12)*Math.exp(-(t-vib[s])/135)*.19
+ segment(o,V(0,Y(s,0),.19),V(38,Y(s,38)+dy,.2),.065-s*.007)
+ o.material.emissive.setHex(n?0xffa726:0x312214)
+ })
+ let [s,f,i]=focus,v=(view===2?tips[finger]:markers[i].position).clone().project(cam),tag=$('tag')
+ tag.textContent=view===2?(d.s==null?(6-d.notes[0][0])+' → 1 下扫':(6-d.s)+' 弦'):d.code?d.code:(6-s)+' 弦 · '+(f?f+' 品':'空弦')
+ tag.style.left=Math.max(45,Math.min(W-45,(v.x+1)*W/2))+'px';tag.style.top=Math.max(16,Math.min(H-16,(1-v.y)*H/2+(v.y>0?-32:32)))+'px'
+ badges.forEach((b,i)=>{let o=markers[i],p=o.position.clone().project(cam);b.hidden=!o.visible||view!==1||i===0;b.style.left=(1+p.x)*W/2+'px';b.style.top=(1-p.y)*H/2+'px'})
+ r.render(scene,cam)
+}
+}
+try{init()}catch(e){console.error(e);$('hint').textContent='3D 加载失败，请刷新或使用下方指板试听。'}
+</script></html>
