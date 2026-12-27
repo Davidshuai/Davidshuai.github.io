@@ -556,7 +556,7 @@ function installStudio(){
   voices[s]={src,gain}
   src.onended=()=>{if(voices[s]?.src===src)voices[s]=null;src.disconnect();gain.disconnect()}
   src.start(t);struck[s]=performance.now()+1000*(t-ac.currentTime)
-  refresh()
+  refresh();return t
  }
  function status(){
   const label=$('liveState'),hint=$('liveHint')
@@ -785,8 +785,8 @@ function installStudio(){
    if(prevX+(x-prevX)*Math.min(1,dist/Math.abs(dy))<l.split)continue
    if(p.last!==s||p.armed){
     const t=Math.max(ac.currentTime,p.after)
-    ring(s,t,clamp(.75+Math.abs(dy)/l.gap*.14,.78,1.11))
-    p.after=t+.009;p.last=s;p.armed=false
+    const onset=ring(s,t,clamp(.75+Math.abs(dy)/l.gap*.14,.78,1.11))
+    p.after=(onset??t)+.009;p.last=s;p.armed=false
     stroke=dir>0?'↓  下扫':'↑  上扫';flashUntil=performance.now()+420
    }
   }
@@ -812,7 +812,7 @@ function installStudio(){
   }else{
    p.kind='sweep';p.after=0;p.last=-1;p.armed=false
    if(s>=0&&s<6&&output){
-    ring(s,ac.currentTime,.9);p.last=s;p.after=ac.currentTime+.009
+    p.after=(ring(s,ac.currentTime,.9)??ac.currentTime)+.009;p.last=s
    }
   }
   pointers.set(e.pointerId,p);surface.setPointerCapture(e.pointerId);sync()
