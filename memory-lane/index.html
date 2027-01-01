@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拾光 · 2026 年度回忆录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4ec;color:#382e28;font:15px/1.6 system-ui,"PingFang SC",sans-serif;--rust:#a34227;--line:#decec0}button,label.pick,select,input,textarea{font:inherit;color:inherit}button,label.pick,select{border:1px solid var(--line);background:#fffaf2;border-radius:30px;padding:10px 17px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover,label.pick:hover{border-color:var(--rust)}button:disabled{opacity:.4;cursor:default}.primary,.selected,label.pick{color:#fff;background:var(--rust);border-color:transparent}h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:Georgia,"Songti SC","STSong",serif;font-weight:500}main,header{width:min(1120px,92%);margin:auto}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:22px 0}.logo{font-weight:bold;letter-spacing:3px;font-size:20px}.logo i{font:italic 16px Georgia;color:var(--rust);letter-spacing:0}.tiny,small{font-size:13px;color:#79675a}.tiny{letter-spacing:1px}header .tiny:before{content:'●';color:#a34227;font-size:10px;margin-right:6px}
+#hero{background:#efe2d0;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5% 6%;border-radius:8px;overflow:hidden;gap:6%;isolation:isolate}#hero:after{content:'';position:absolute;inset:11px;border:1px solid #fff9;z-index:-1;pointer-events:none}.eyebrow{font:12px Georgia;letter-spacing:3px;color:var(--rust)}h1{font-size:clamp(40px,5vw,70px);line-height:1.2;margin:18px 0;letter-spacing:2px}#intro{max-width:370px;color:#685342;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:24px}#photo{transform:rotate(3deg);padding:3% 3% 0;background:#fffdf5;box-shadow:0 12px 26px #4d2b161e,1px 2px 3px #3a200f20;position:relative}#photo:before{content:'';position:absolute;width:32%;height:9%;top:-4%;left:34%;background:#ddbe83ad;transform:rotate(-7deg);z-index:2}#photo svg,#front{display:block;width:100%;aspect-ratio:1.45;object-fit:cover}#signature{display:flex;align-items:center;justify-content:space-between;color:#8a5745;padding:3% 1%;font:italic 16px Georgia}#signature span{margin-right:72px;font:12px system-ui;letter-spacing:2px}#stamp{position:absolute;right:-6%;bottom:-5%;width:77px;height:77px;border:3px double #ae482dd1;border-radius:50%;display:grid;place-content:center;color:#ae482d;transform:rotate(-18deg);text-align:center;font:bold 13px/1.4 Georgia;letter-spacing:1px}
+#progress{color:var(--rust);font-size:14px;margin:12px 0;white-space:pre-line}#progress:empty{margin:0}#guide{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0}#guide div{padding-top:16px;border-top:1px solid var(--line)}#guide b{font:italic 23px Georgia;color:var(--rust);margin-right:9px}#guide p,.note{color:#756253;font-size:14px;margin:8px 0}#actions{justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 0 14px}#filters{margin:20px 0;gap:6px}#filters button{padding:6px 13px;font-size:14px}h2{font-size:30px;letter-spacing:1px}h2 em{font:italic 15px Georgia;color:#986146}section.month{margin:34px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}.card{padding:10px 10px 14px;background:#fffdf8;box-shadow:0 2px 6px #4a210813;border:0;display:block;min-width:0;text-align:left;border-radius:2px}.card img{display:block;width:100%;aspect-ratio:1.28;object-fit:cover}.card small{display:block;margin:10px 2px 3px}.card p{padding:0 2px;white-space:pre-line;overflow-wrap:anywhere}.card:focus-visible{outline:3px solid var(--rust)}footer{margin:28px 0 56px;padding:20px 0;border-top:1px solid var(--line);color:#766254;font-size:13px;line-height:1.9}summary{cursor:pointer;color:#704631;font-weight:600}dialog{width:min(540px,94%);max-height:93vh;max-height:93dvh;overflow:auto;border:none;border-radius:12px;background:#fffaf2;color:inherit;padding:20px}dialog::backdrop{background:#27190fc9}dialog img{width:100%;display:block;max-height:32vh;object-fit:contain;background:#efe7db}dialog label{display:block;margin:10px 0;color:#634a3a;font-size:14px}input,textarea{display:block;background:white;border:1px solid var(--line);border-radius:7px;padding:9px;min-width:0;width:100%;font-size:16px!important}textarea{resize:vertical}dialog select{width:100%;margin:3px 0;padding:8px}dialog .row{justify-content:space-between;margin:12px 0;gap:7px}#movie{width:min(840px,96%);background:#241c19;color:#fff8e6;padding:14px}#movie canvas{display:block;width:100%;max-height:61vh;object-fit:contain}#movie button,#movie select{color:#372b25;padding:8px 14px}#movie .primary{color:white}#movie p{font-size:14px}#movie a{color:#ffcf90}.warn{color:var(--rust)}[hidden]{display:none!important}
+@media(max-width:700px){header{padding:14px 0}.logo{font-size:17px}.logo i{font-size:13px}header .tiny{font-size:11px}#hero{grid-template-columns:1fr;gap:20px;padding:32px 26px}h1{font-size:37px;margin:10px 0}#intro{font-size:14px;margin-bottom:15px}#photo{width:90%;margin:7px auto 2px}#stamp{width:56px;height:56px;font-size:10px}#signature{font-size:14px}#guide{grid-template-columns:1fr;gap:12px;margin:20px 0}#guide div{padding-top:9px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:6px;font-size:13px}.card small{font-size:11px}button,label.pick{padding:9px 12px;font-size:14px}.row{gap:7px}#actions .row{gap:5px}#actions button{font-size:13px;padding:9px 11px}dialog{padding:14px}#movie .row{justify-content:start}}
+@page{size:A4;margin:13mm}
+@media print{body{background:white}main{width:100%}header,footer,#actions,#filters,#hero .row,#progress,#guide,dialog,.note,#stamp{display:none!important}#hero{display:block;break-after:page;background:white;padding:22mm 6mm}#photo{width:90%;margin:18mm auto;transform:none}#front{height:96mm;object-fit:contain}h2{break-after:avoid}.grid{display:block}.card{display:inline-block;vertical-align:top;width:48%;margin:1%;box-shadow:none;break-inside:avoid}.card img{height:66mm;object-fit:contain}.card p{font-size:12px}#hero:after,#photo:before{display:none}}
+</style></head><body>
+<header><div class="logo">拾光 <i>Memory Lane</i></div><span class="tiny">仅在本机处理</span></header>
+<main>
+<div id="hero"><div><div class="eyebrow">2026　/　YEARBOOK</div><h1>我们的这一年</h1>
+<p id="intro">从相册里挑几张舍不得删的照片，把这一年写成一本可以翻看的书。</p>
+<div class="row"><label for="files" class="pick" tabindex="0" id="pick">＋ 选择照片</label><input hidden type="file" multiple accept="image/*,.heic,.heif" id="files"><button id="story" hidden>写卷首语</button></div></div>
+<div id="photo">
+<svg id="land" viewBox="0 0 580 400" aria-label="日落山湖插画">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#db8e67"/><stop offset="1" stop-color="#ffe1a9"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#eeb880"/><stop offset="1" stop-color="#9f6254"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H580V400H0Z"/><circle cx="385" cy="160" r="65" fill="#fff1bd"/>
+<path d="M0 189L110 127 179 165 248 131 335 207 482 133 580 155V282H0" fill="#ce815f"/>
+<path d="M0 225L127 157 258 238 352 215 419 228 527 165 580 151V282H0" fill="#a35847"/>
+<path d="M0 228L90 198 213 242 292 251 374 249 580 200V280H0" fill="#703e3d"/>
+<path fill="url(#lake)" d="M0 251H580V400H0Z"/><path stroke="#ffdfa4" stroke-width="4" d="M349 256h65m-45 8h54m-65 9h41m-68 12h85m-45 12h70m-99 14h47m-20 9h58m-68 17h51m-62 15h78m-108 18h76"/>
+<path fill="#49333b" d="M0 260L107 282 146 324 309 400H0M580 273L507 305 477 357 403 400H580"/>
+<g stroke="#4e3332" fill="none" stroke-width="3"><path d="M142 82q13 -5 24 5 6 -14 21 -12m19 25q10 -2 16 6 4 -9 14 -7"/></g>
+<g fill="#30272e"><circle cx="87" cy="241" r="10"/><path d="M68 299L76 257Q87 244 98 257L103 304Z"/><circle cx="132" cy="267" r="8"/><path d="M121 307L124 278Q132 272 140 280L146 313Z"/><path d="M94 256l19 20 13 4" fill="none" stroke="#30272e" stroke-width="7"/></g></svg>
+<img id="front" hidden alt="封面照片"><div id="signature">Dear 2026<span>拾光 · 私藏</span></div><div id="stamp">JAN<br>2026<br>DEC</div></div></div>
+<div id="progress" role="status"></div>
+<div id="guide"><div><b>01</b>翻开相册<p>在 iPhone 相册里选取照片，建议先选 10 到 30 张。日期不确定的照片可以手动补上。</p></div><div><b>02</b>写下故事<p>点照片，记下那一天。可以标记个人、成长、家庭或旅行，也可以挑一张做封面。</p></div><div><b>03</b>留下纪念<p>保存独立网页、播放年度短片，或通过打印保存为 PDF。关闭前记得保存。</p></div></div>
+<div id="album" hidden><div id="actions" class="row"><div><b id="stats"></b><br><small>点照片编辑 · 保存网页可保留全部内容</small></div><div class="row"><button id="film">▷ 短片</button><button id="pdf">打印 / PDF</button><button id="save" class="primary">保存网页</button></div></div>
+<div class="row" id="filters"></div><div id="chapters"></div></div>
+<footer><details><summary>照片、日期与保存说明</summary>
+<p>只处理你选择的照片，不访问其余相册。页面不向网络发送照片或分析数据。每张图片在本机缩小至长边最多 1600 像素，重新编码为 JPEG，不带原文件的 EXIF 定位。拍摄日期取自可读取的元数据。其次尝试文件名日期，找不到时归入「日期待确认」，非 2026 年的照片单列。</p>
+<p>短片和打印使用当前筛选中的照片。保存网页包含全部导入的照片副本、日期和文字，可在浏览器重新打开编辑。文件没有加密，请妥善保管。刷新或关闭页面可能丢失未保存的修改。建议分批导入，单册最多 100 张。</p>
+<p>iPhone 上可从打印预览放大页面，再通过分享保存 PDF。部分文件预览器无法执行网页脚本，请在浏览器中打开。此版支持静态照片，视频和实况照片的动态部分暂不导入。</p></details></footer>
+</main>
+<dialog id="edit"><form method="dialog"><h2 id="editTitle"></h2><img id="detail" alt="照片预览"><div id="fields"><div class="row"><label>拍摄日期<input type="date" id="date"></label><label>故事分类<select id="group"></select></label></div><label><input type="checkbox" style="display:inline;width:auto" id="cover"> 设为封面</label></div>
+<label id="bookName">相册标题<input maxlength="28" id="bookTitle"></label>
+<textarea id="caption" rows="3" placeholder="那天，我们……" aria-label="回忆文字" maxlength="180"></textarea>
+<div class="row"><button value="remove" id="remove" class="warn">移出本册</button><button value="cancel">取消</button><button value="ok" class="primary">完成</button></div></form></dialog>
+<dialog id="movie"><canvas width="960" height="540" id="screen"></canvas><div class="row"><button id="pause">暂停</button><button id="again">从头播放</button><select id="duration" aria-label="每张时长"><option value="3">3 秒</option><option value="5">5 秒</option></select><button id="record" class="primary">导出短片</button><button id="closeFilm">关闭</button></div><p id="filmTip"></p><a id="fetchFilm" hidden>保存短片</a></dialog>
+<script id="payload" type="application/json">null</script>
+<script>
+const $=id=>document.getElementById(id),on=(id,fn)=>$(id).onclick=fn
+const template=document.documentElement.cloneNode(true),groups=['未分类','个人','成长','家庭','旅行']
+let book=JSON.parse($('payload').textContent)||{name:'我们的这一年',intro:'',photos:[]},photos=book.photos,filter='全部',current=null,visible=[],dirty=false
+$('payload').textContent='null';template.querySelector('#payload').textContent='null'
+groups.forEach(t=>$('group').add(new Option(t,t)))
+function valid(date){
+ const d=new Date(date+'T00:00:00Z')
+ return !isNaN(d)&&d.toISOString().slice(0,10)===date
+}
+// Read TIFF DateTimeOriginal / DateTimeDigitized in EXIF-bearing photos.
+async function taken(file){
+ const v=new DataView(await file.slice(0,2097152).arrayBuffer())
+ for(let i=0;i<v.byteLength-12;i++){
+  const magic=v.getUint32(i)
+  if(magic!==0x49492a00&&magic!==0x4d4d002a)continue
+  const le=magic===0x49492a00,u16=p=>v.getUint16(i+p,le),u32=p=>v.getUint32(i+p,le)
+  try{
+   function field(p,tag){
+    const count=Math.min(512,u16(p))
+    for(let j=p+2;j<p+2+count*12;j+=12)if(u16(j)===tag)return u32(j+8)
+   }
+   const exif=field(u32(4),0x8769)
+   if(!exif)continue
+   const off=field(exif,0x9003)||field(exif,0x9004)
+   if(!off)continue
+   const date=new TextDecoder().decode(new Uint8Array(v.buffer,i+off,10)).replaceAll(':','-')
+   if(valid(date))return date
+  }catch{}
+ }
+ const parts=file.name.match(/(?:^|\D)((?:19|20)\d{2})[-_]?([01]\d)[-_]?([0-3]\d)(?!\d)/)
+ const date=parts?.slice(1).join('-')
+ return date&&valid(date)?date:''
+}
+async function read(file){
+ if(file.type==='image/svg+xml'||/\.svgz?$/i.test(file.name))throw Error()
+ const date=await taken(file),url=URL.createObjectURL(file),img=new Image()
+ try{
+  img.src=url;await img.decode()
+  const c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.width,img.height))
+  c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
+  const src=c.toDataURL('image/jpeg',.83);if(src.length<30)throw Error()
+  c.width=1;return {date,src,text:'',group:groups[0]}
+ }finally{URL.revokeObjectURL(url);img.removeAttribute('src')}
+}
+$('pick').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click()}}
+$('files').onchange=async e=>{
+ const files=Array.from(e.target.files);if(!files.length)return
+ const limit=Math.min(100-photos.length,files.length)
+ $('files').disabled=true;$('pick').textContent='整理中…';$('album').inert=true
+ let fail=0
+ for(let i=0;i<limit;i++){
+  $('progress').textContent='正在本机整理 '+(i+1)+' / '+limit
+  try{photos.push(await read(files[i]));dirty=true}catch{fail++}
+  await new Promise(r=>setTimeout(r,10))
+ }
+ $('files').value='';$('files').disabled=false;$('album').inert=false
+ $('progress').textContent='已加入 '+(limit-fail)+' 张。'+(fail?fail+' 张无法读取，可转成 JPEG 后重试。':'')+(limit<files.length?'单册上限 100 张，剩余未导入。':'')+(photos.some(p=>!p.date)?'有照片日期待确认，点照片可补填。':'')
+ filter='全部';render()
+}
+const captionDate=p=>p.date?p.date.replaceAll('-',' · '):'日期待确认'
+function el(tag,txt){const a=document.createElement(tag);a.textContent=txt;return a}
+function render(){
+ const any=photos.length>0,front=photos.find(p=>p.cover)||photos[0]
+ $('guide').hidden=$('land').hidden=any
+ $('album').hidden=$('story').hidden=$('front').hidden=!any
+ $('pick').textContent=any?'＋ 继续添加':'＋ 选择照片'
+ if(front)$('front').src=front.src;else $('front').removeAttribute('src')
+ document.querySelector('h1').textContent=book.name
+ $('intro').textContent=book.intro||(any?'有些日子，只要看一眼照片就能想起。':'从相册里挑几张舍不得删的照片，把这一年写成一本可以翻看的书。')
+ const tabs=['全部',...groups.filter(g=>photos.some(p=>p.group===g))]
+ if(!tabs.includes(filter))filter='全部'
+ $('filters').replaceChildren(...tabs.map(g=>{let b=el('button',g);b.className=g===filter?'selected':'';b.onclick=()=>{filter=g;render()};return b}))
+ const sortKey=p=>!p.date?'Z':p.date.startsWith('2026')?p.date:'X'+p.date
+ visible=photos.filter(p=>filter==='全部'||filter===p.group).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)))
+ const months=new Map()
+ for(const p of visible){
+  const key=!p.date?'日期待确认':!p.date.startsWith('2026')?'其他年份':p.date.slice(5,7)+' 月'
+  if(!months.has(key))months.set(key,[])
+  months.get(key).push(p)
+ }
+ $('stats').textContent=filter+' · '+visible.length+' 张照片'
+ $('chapters').replaceChildren()
+ for(const [key,items] of months){
+  const section=el('section',''),grid=el('div',''),h=el('h2',key+'  ')
+  section.className='month';grid.className='grid';h.append(el('em',String(items.length).padStart(2,'0')+' photos'))
+  for(const p of items){
+   const card=el('button',''),img=new Image()
+   img.loading='lazy';img.src=p.src;img.alt=p.text||captionDate(p);card.className='card'
+   card.append(img,el('small',captionDate(p)+'　'+p.group+(p.cover?' · 封面':'')),el('p',p.text))
+   card.onclick=()=>edit(p);grid.append(card)
+  }
+  section.append(h,grid);$('chapters').append(section)
+ }
+}
+function edit(p){
+ current=p;$('edit').returnValue='';$('editTitle').textContent=p?'这一刻':'写在前面'
+ $('detail').hidden=$('fields').hidden=$('remove').hidden=!p;$('bookName').hidden=!!p
+ $('bookTitle').value=book.name;$('caption').value=p?p.text:book.intro
+ if(p){$('detail').src=p.src;$('date').value=p.date;$('group').value=p.group;$('cover').checked=!!p.cover}
+ $('edit').showModal()
+}
+on('story',()=>edit(null))
+$('edit').onclose=()=>{
+ const action=$('edit').returnValue,p=current
+ if(action==='remove'&&p){if(!confirm('只从本册移出这张照片？原图会保留。'))return;photos.splice(photos.indexOf(p),1)}
+ else if(action==='ok'){
+  if(p){
+   if($('cover').checked)photos.forEach(x=>x.cover=false)
+   Object.assign(p,{text:$('caption').value,date:$('date').value,group:$('group').value,cover:$('cover').checked})
+  }else{book.intro=$('caption').value;book.name=$('bookTitle').value.trim()||'我们的这一年'}
+ }else return
+ dirty=true;render()
+}
+function download(blob,name){
+ const a=el('a','保存文件');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+on('save',()=>{
+ const slot=template.querySelector('#payload')
+ slot.textContent=JSON.stringify(book).replaceAll('<','\\u003c')
+ try{download(new Blob(['<!doctype html>',template.outerHTML],{type:'text/html;charset=utf-8'}),'拾光-2026.html')
+ $('progress').textContent='请确认文件已保存。网页含全部照片副本和文字，分享前请检查。';dirty=false}
+ finally{slot.textContent='null'}
+})
+on('pdf',()=>{if(filter!=='全部'&&!confirm('将打印当前分类。封面仍使用整本相册的封面照片，继续吗？'))return
+ document.querySelectorAll('.card img').forEach(i=>i.loading='eager')
+ Promise.all([...document.images].filter(i=>i.hasAttribute('src')).map(i=>i.decode().catch(()=>{}))).then(()=>print())
+})
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+render()
+const screenCanvas=$('screen'),pen=screenCanvas.getContext('2d'),movie=$('movie')
+let idx=0,offset=0,start=0,frame=0,paused=true,rec=null,stream=null,run=0,result=null,activeImage=null
+const mime=window.MediaRecorder&&screenCanvas.captureStream&&['video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))
+const span=()=>Number($('duration').value)*1000
+function paint(u){
+ const p=visible[idx],im=activeImage,w=960,h=540
+ pen.fillStyle='#211c1a';pen.fillRect(0,0,w,h)
+ if(!im)return
+ const ratio=Math.min(w/im.width,h/im.height)*(1+.035*u)
+ pen.globalAlpha=Math.min(1,.45+u*6,1.45-u)
+ pen.drawImage(im,(w-im.width*ratio)/2,(h-im.height*ratio)/2,im.width*ratio,im.height*ratio);pen.globalAlpha=1
+ const shade=pen.createLinearGradient(0,345,0,540);shade.addColorStop(0,'#0000');shade.addColorStop(1,'#100905ca')
+ pen.fillStyle=shade;pen.fillRect(0,345,w,h-345);pen.fillStyle='#ffdfbd';pen.font='21px Georgia, serif'
+ pen.fillText(captionDate(p)+(p.group===groups[0]?'':'     '+p.group),40,443)
+ pen.fillStyle='white';pen.font='30px serif';pen.fillText((p.text||book.name).replace(/\s+/g,' ').slice(0,31),40,494,870)
+ pen.fillStyle='#f3c189';pen.fillRect(0,536,w*(idx+u)/visible.length,4)
+}
+function stopVideo(){
+ if(rec&&rec.state!=='inactive')rec.stop()
+ stream?.getTracks().forEach(t=>t.stop());stream=null
+}
+function buttons(busy){
+ $('again').disabled=$('duration').disabled=$('pause').disabled=$('record').disabled=busy
+}
+async function slide(id){
+ const im=new Image();im.src=visible[idx].src
+ try{await im.decode()}catch{if(id===run){paused=true;stopVideo();$('filmTip').textContent='无法显示照片，请关闭后重试。'}return}
+ if(id!==run)return
+ activeImage=im;start=performance.now();offset=0;paint(0);frame=requestAnimationFrame(tick)
+}
+function tick(t){
+ if(paused||!activeImage)return
+ offset=Math.max(0,t-start)
+ if(offset>=span()){
+  if(idx===visible.length-1){
+   paint(1);paused=true;$('pause').textContent='重播';stopVideo();return
+  }
+  idx++;activeImage=null;slide(run);return
+ }
+ paint(offset/span());frame=requestAnimationFrame(tick)
+}
+function replay(){
+ cancelAnimationFrame(frame);idx=0;offset=0;paused=false;activeImage=null
+ $('pause').textContent='暂停';slide(++run)
+}
+function clearMovie(){
+ if(result)URL.revokeObjectURL(result)
+ result=null;$('fetchFilm').hidden=true;$('fetchFilm').removeAttribute('href')
+}
+on('film',()=>{
+ clearMovie();buttons(false);$('record').hidden=!mime
+ $('filmTip').textContent=visible.length+' 张 · 无声相册短片。'+(mime?'导出时请保持前台播放。':'当前浏览器支持预览，可用系统录屏保存。')
+ movie.showModal();replay()
+})
+on('pause',()=>{
+ if(offset>=span()){replay();return}
+ paused=!paused;$('pause').textContent=paused?'继续':'暂停'
+ if(paused)cancelAnimationFrame(frame)
+ else if(activeImage){start=performance.now()-offset;frame=requestAnimationFrame(tick)}
+})
+on('again',replay);$('duration').onchange=replay
+on('closeFilm',()=>movie.close())
+movie.onclose=()=>{run++;paused=true;cancelAnimationFrame(frame);stopVideo();rec=null;activeImage=null;clearMovie()}
+on('record',()=>{
+ clearMovie()
+ try{
+  stream=screenCanvas.captureStream(24)
+  const encoder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2900000}),parts=[]
+  rec=encoder;buttons(true)
+  $('filmTip').textContent='正在导出，约 '+visible.length*span()/1000+' 秒。请勿锁屏或切换应用。'
+  encoder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  encoder.onerror=()=>{if(rec===encoder){rec=null;stopVideo();buttons(false);$('filmTip').textContent='录制失败，请使用系统录屏。'}}
+  encoder.onstop=()=>{
+   if(rec!==encoder)return
+   rec=null;buttons(false)
+   if(!parts.length){$('filmTip').textContent='录制失败，请使用系统录屏。';return}
+   const a=$('fetchFilm');result=URL.createObjectURL(new Blob(parts,{type:mime}))
+   a.href=result;a.download='拾光-2026.'+(mime.includes('mp4')?'mp4':'webm');a.hidden=false
+   $('filmTip').textContent='短片已生成，关闭前请点下方保存。'
+  }
+  replay();encoder.start()
+ }catch{rec=null;stopVideo();buttons(false);$('filmTip').textContent='当前浏览器导出受限，可使用系统录屏。'}
+})
+</script></body></html>
